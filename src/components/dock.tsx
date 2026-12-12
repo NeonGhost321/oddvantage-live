@@ -2,12 +2,15 @@ import { Link, useRouterState } from "@tanstack/react-router";
 import { House, LineChart, Newspaper } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { Assistant } from "@/components/assistant";
+import { FIXTURES } from "@/lib/board";
 import { cn } from "@/lib/cn";
 
+const LIVE_COUNT = FIXTURES.filter((fixture) => fixture.status === "live").length;
+
 const ITEMS = [
-  { to: "/feed", label: "Feed", icon: Newspaper },
-  { to: "/home", label: "Home", icon: House },
-  { to: "/research", label: "Research Gate", icon: LineChart },
+  { to: "/feed", label: "Feed", icon: Newspaper, badge: LIVE_COUNT },
+  { to: "/home", label: "Home", icon: House, badge: 0 },
+  { to: "/research", label: "Research Gate", icon: LineChart, badge: 0 },
 ] as const;
 
 const HIDDEN = ["/", "/landing", "/disclaimer", "/auth"];
@@ -86,12 +89,13 @@ export function GlassDock() {
                   key={item.to}
                   to={item.to}
                   className={cn("dock-link dock-link-liquid relative", on && "is-active")}
-                  aria-label={item.label}
+                  aria-label={item.badge ? `${item.label}, ${item.badge} live` : item.label}
                   aria-current={on ? "page" : undefined}
                 >
                   <div className="flex items-center justify-center">
-                    <Icon className={cn("size-5", on && "text-primary")} />
+                    <Icon className={cn("size-5", on && "text-primary-foreground")} />
                   </div>
+                  {item.badge ? <span className="dock-badge">{item.badge}</span> : null}
                 </Link>
               );
             })}

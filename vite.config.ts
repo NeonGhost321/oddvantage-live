@@ -145,7 +145,14 @@ function authPopupPlugin(): Plugin {
 // `0.0.0.0:8080` is the live-preview contract — don't change host/port.
 // The dev server starts once `src/router.tsx` and `src/routes/` exist — see
 // AGENTS.md § "First scaffold".
+//
+// `PAGES_BUILD=1` is the static GitHub Pages target: SPA shell, subpath base,
+// no Nitro/SSR and no platform chrome. Everything else keeps the Vercel build.
+const pagesBuild = process.env.PAGES_BUILD === "1";
+const pagesBase = process.env.PAGES_BASE || "/oddvantage-live/";
+
 export default defineConfig(({ command, isPreview }) => ({
+  base: pagesBuild ? pagesBase : "/",
   server: {
     host: "0.0.0.0",
     port: 8080,
@@ -166,10 +173,29 @@ export default defineConfig(({ command, isPreview }) => ({
     // Dev-only /__app-env, read by scripts/check-auth-invariant.mjs.
     appEnvPlugin(),
     // PWA head + ?install=1 tutorial page; runs before Start/Nitro.
-    grokPwaPlugin(),
+    // GitHub Pages has no Nitro server, so the platform chrome is skipped there.
+    ...(pagesBuild ? [] : [grokPwaPlugin()]),
     tailwindcss(),
-    tanstackStart(),
-    ...(command === "build" || isPreview
+    tanstackStart(
+      pagesBuild
+        ? {
+            spa: { enabled: true, maskPath: "/" },
+            // Main entry points get real static documents; the crawler picks up
+            // match links from /feed, and 404.html covers everything else.
+            pages: [
+              { path: "/" },
+              { path: "/feed" },
+              { path: "/home" },
+              { path: "/landing" },
+              { path: "/research" },
+            ],
+            // Android/Termux reports an empty CPU list, which makes the
+            // default concurrency 0 and stalls the crawler forever.
+            prerender: { concurrency: 2, crawlLinks: true, failOnError: false },
+          }
+        : undefined,
+    ),
+    ...(!pagesBuild && (command === "build" || isPreview)
       ? [
           nitro({
             preset: "vercel",

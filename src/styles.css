@@ -573,16 +573,20 @@
 .dock {
   --glide: 0px;
   position: fixed;
-  bottom: 1.53rem;
+  bottom: calc(0.9rem + env(safe-area-inset-bottom));
   left: 50%;
   z-index: 40;
-  width: min(94vw, 25.33rem);
-  height: 5.13rem;
+  width: min(92vw, 22rem);
+  height: 3.9rem;
   transform: translateX(-50%);
-  transition: width 0.48s cubic-bezier(0.22, 1, 0.36, 1), transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+  transition:
+    width 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+    height 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
 }
-.dock.is-compact { width: 13rem; }
-.dock.is-holding { transform: translateX(-50%) scale(0.96); }
+.dock.is-compact { width: 11.5rem; height: 3.7rem; }
+.dock.is-holding { transform: translateX(-50%) scale(0.97); }
+/* Bottom app bar: near-opaque dark capsule, active tab as a solid primary pill. */
 .dock-glass {
   position: relative;
   display: flex;
@@ -591,31 +595,24 @@
   justify-content: center;
   overflow: hidden;
   border-radius: 999px;
-  border: 1px solid transparent;
-  background:
-    linear-gradient(180deg, oklch(100% 0 0 / 14%), oklch(100% 0 0 / 2%) 46%, oklch(100% 0 0 / 6%)),
-    oklch(22% 0.012 260 / 15%);
-  -webkit-backdrop-filter: blur(34px) saturate(210%);
-  backdrop-filter: blur(34px) saturate(210%);
+  border: 1px solid oklch(100% 0 0 / 7%);
+  background: oklch(17% 0.006 260 / 94%);
+  -webkit-backdrop-filter: blur(26px) saturate(150%);
+  backdrop-filter: blur(26px) saturate(150%);
   box-shadow:
-    0 18px 40px -20px oklch(0% 0 0 / 75%);
+    0 18px 38px -20px oklch(0% 0 0 / 90%),
+    inset 0 1px 0 oklch(100% 0 0 / 7%);
 }
 .dock-glass::before {
   display: none;
-  content: "";
-  position: absolute;
-  top: 0;
-  left: 14%;
-  right: 14%;
-  height: 1px;
-  background: linear-gradient(90deg, transparent, oklch(100% 0 0 / 85%), transparent);
 }
 .dock-links {
-  display: grid;
+  display: flex;
   width: 100%;
   height: 100%;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  padding: 0.4rem;
+  align-items: center;
+  justify-content: space-evenly;
+  padding: 0 0.55rem;
   transition: opacity 0.22s ease;
 }
 .dock.is-compact .dock-links {
@@ -624,26 +621,50 @@
   pointer-events: none;
 }
 .dock-link {
+  position: relative;
   display: flex;
-  min-height: 3.67rem;
-  flex-direction: column;
+  width: 3.4rem;
+  height: 2.9rem;
   align-items: center;
   justify-content: center;
-  gap: 0.05rem;
   border-radius: 999px;
-  color: oklch(98% 0 0 / 72%);
-  font-size: 0.58rem;
-  font-weight: 600;
-  letter-spacing: 0.01em;
+  color: oklch(98% 0 0 / 52%);
+  transition:
+    color 0.2s ease,
+    background 0.24s ease,
+    transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
 }
-.dock-link.is-on {
-  color: white;
-  background: oklch(100% 0 0 / 14%);
-  box-shadow: inset 0 1px 0 oklch(100% 0 0 / 38%), inset 0 -1px 0 oklch(0% 0 0 / 25%);
+.dock-link.is-on,
+.dock-link.is-active {
+  color: var(--color-primary-foreground);
+  background: var(--color-primary);
+  box-shadow: 0 8px 20px -10px color-mix(in oklab, var(--color-primary) 65%, transparent);
 }
 .dock svg {
-  width: 20px;
-  height: 20px;
+  width: 21px;
+  height: 21px;
+}
+.dock-badge {
+  position: absolute;
+  top: 0.16rem;
+  right: 0.48rem;
+  display: grid;
+  min-width: 1.05rem;
+  height: 1.05rem;
+  padding: 0 0.22rem;
+  place-items: center;
+  border-radius: 999px;
+  background: var(--color-primary);
+  color: var(--color-primary-foreground);
+  font-size: 0.55rem;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+}
+.dock-link.is-on .dock-badge,
+.dock-link.is-active .dock-badge {
+  background: oklch(15% 0.02 130);
+  color: var(--color-primary);
 }
 .dock-mark {
   position: absolute;
@@ -1356,28 +1377,31 @@
 
 /* --- Enhanced dock glass --- */
 .dock-liquid {
-  border: 1px solid transparent;
-  background:
-    linear-gradient(180deg, oklch(100% 0 0 / 15%), oklch(100% 0 0 / 3%) 46%, oklch(100% 0 0 / 7%)),
-    oklch(22% 0.012 260 / 15%);
-  -webkit-backdrop-filter: blur(36px) saturate(215%);
-  backdrop-filter: blur(36px) saturate(215%);
+  border: 1px solid oklch(100% 0 0 / 7%);
+  background: oklch(17% 0.006 260 / 94%);
+  -webkit-backdrop-filter: blur(26px) saturate(150%);
+  backdrop-filter: blur(26px) saturate(150%);
   box-shadow:
-    0 20px 44px -22px oklch(0% 0 0 / 80%);
+    0 18px 38px -20px oklch(0% 0 0 / 90%),
+    inset 0 1px 0 oklch(100% 0 0 / 7%);
 }
 
 .dock-link-liquid {
-  transition: all 0.18s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: color 0.2s ease, background 0.24s ease, transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
   border-radius: 999px;
 }
 .dock-link-liquid:hover {
-  background: oklch(100% 0 0 / 18%);
-  transform: translateY(-1px);
+  color: oklch(98% 0 0 / 88%);
+  background: oklch(100% 0 0 / 7%);
+}
+.dock-link-liquid.is-active:hover {
+  color: var(--color-primary-foreground);
+  background: color-mix(in oklab, var(--color-primary) 92%, white);
 }
 .dock-link-liquid.is-active {
-  background: oklch(100% 0 0 / 22%);
-  border: 1px solid transparent;
-  box-shadow: inset 0 1px 0 oklch(100% 0 0 / 45%);
+  color: var(--color-primary-foreground);
+  background: var(--color-primary);
+  box-shadow: 0 8px 20px -10px color-mix(in oklab, var(--color-primary) 65%, transparent);
 }
 
 /* --- Status indicators --- */

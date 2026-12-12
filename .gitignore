@@ -29,3 +29,5 @@ public/downloads/
 Thumbs.db
 .idea/
 .vscode/
+.vercel
+.env*
