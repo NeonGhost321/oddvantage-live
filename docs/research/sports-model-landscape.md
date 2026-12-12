@@ -99,11 +99,34 @@ research retrieval; keep probabilities in a statistical model.
 - Shot-quality models (xG) built on location, body part, pressure and defender
   positions are now standard; context-aware xG conditions on visible player
   positions and is a genuine step up.
+- **EPV vs xG** (Frontiers in Sports and Active Living, 2025, Bundesliga): xG
+  post-match was the strongest outcome predictor (RPS = 0.148, Accuracy =
+  0.656), ahead of expected possession value (EPV). xG is the better pre-match
+  signal; EPV is the better in-play signal.
 - Feature value ordering in most public work:
   **market odds > Elo/xG form > rest/travel/congestion > squad availability >
   referee/weather > possession-style metrics**.
 - Market movement (opening → closing) is itself informative and is one of the
   few features that reliably helps a model.
+
+### 4.4 Deep learning head-to-head
+
+- **Hybrid 1D CNN + Transformer** (Gao et al., PeerJ Computer Science 2025,
+  European Soccer Database 2008–2016): ~55% accuracy, MCC ≈ 0.28, beating
+  MLP, RNN, LSTM, TabNet, TabTransformer, TabPFN and the tree baselines
+  (decision tree, random forest, gradient boost, XGBoost, CatBoost).
+- Ablation from the same study: **learned embeddings beat one-hot encoding**
+  (largest single drop when removed); **Transformer beats a plain FC layer**;
+  **residual 1D CNN beats an MLP** on continuous features.
+- **Gradient boosting remains competitive**: LightGBM/XGBoost/CatBoost land
+  between 51% and 54% across studies; one 2026 comparative study reports
+  LightGBM as the single best performer (≈98% on its processed tabular set),
+  but that figure is not directly comparable to the walk-forward football
+  benchmarks above (~50–55%).
+- Practical takeaway: on tabular pre-match data, gradient boosting and
+  calibrated ensembles match or edge deep learning at far lower cost; deep
+  learning's real advantage is sequential/in-play data where CNNs and
+  Transformers can consume event or tracking sequences.
 
 ---
 
@@ -221,6 +244,14 @@ credible, honest product claim — and it is achievable with public data.
 - arXiv 2508.05891 — *Bayesian weighted discrete-time dynamic models for
   association football*.
 - StatsBomb xG methodology notes; football-data.co.uk data documentation.
+- Gao, J. et al. (2025), *Predicting sport event outcomes using deep learning*,
+  PeerJ Computer Science 11:e3011 — hybrid 1D CNN + Transformer, ~55% accuracy,
+  ablation on embeddings/Transformer/residual CNN.
+- Forcher, L. et al. (2025), *EPV vs. xG to predict match outcomes in soccer*,
+  Frontiers in Sports and Active Living — xG post-match RPS 0.148, Accuracy
+  0.656, ahead of EPV.
+- Ogunsanwo, G.O. (2026), *Optimising Football Match Outcome Prediction* —
+  LightGBM/XGBoost/CatBoost comparison on tabular sports data.
 
 *Research brief, December 2026. Numbers are quoted from the cited benchmarks;
 no model in this document has been trained on ODD-Vantage data yet.*
