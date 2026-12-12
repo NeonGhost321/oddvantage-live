@@ -15,6 +15,7 @@ function Research() {
       </p>
       <div className="mb-5 flex flex-wrap gap-2">
         {[
+          { to: "/models", label: "Model Lab" },
           { to: "/volt-desk", label: "VOLT DESK" },
           { to: "/analysis", label: "Analysis" },
           { to: "/alerts", label: "Alerts" },

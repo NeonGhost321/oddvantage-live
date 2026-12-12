@@ -29,6 +29,7 @@ import { Route as HowToUseRouteImport } from './routes/how-to-use'
 import { Route as LandingRouteImport } from './routes/landing'
 import { Route as LiveRouteImport } from './routes/live'
 import { Route as MessagesRouteImport } from './routes/messages'
+import { Route as ModelsRouteImport } from './routes/models'
 import { Route as MoreRouteImport } from './routes/more'
 import { Route as NewsRouteImport } from './routes/news'
 import { Route as NotificationsRouteImport } from './routes/notifications'
@@ -148,6 +149,11 @@ const MessagesRoute = MessagesRouteImport.update({
   path: '/messages',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ModelsRoute = ModelsRouteImport.update({
+  id: '/models',
+  path: '/models',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const MoreRoute = MoreRouteImport.update({
   id: '/more',
   path: '/more',
@@ -260,6 +266,7 @@ export interface FileRoutesByFullPath {
   '/landing': typeof LandingRoute
   '/live': typeof LiveRoute
   '/messages': typeof MessagesRoute
+  '/models': typeof ModelsRoute
   '/more': typeof MoreRoute
   '/news': typeof NewsRoute
   '/notifications': typeof NotificationsRoute
@@ -300,6 +307,7 @@ export interface FileRoutesByTo {
   '/landing': typeof LandingRoute
   '/live': typeof LiveRoute
   '/messages': typeof MessagesRoute
+  '/models': typeof ModelsRoute
   '/more': typeof MoreRoute
   '/news': typeof NewsRoute
   '/notifications': typeof NotificationsRoute
@@ -341,6 +349,7 @@ export interface FileRoutesById {
   '/landing': typeof LandingRoute
   '/live': typeof LiveRoute
   '/messages': typeof MessagesRoute
+  '/models': typeof ModelsRoute
   '/more': typeof MoreRoute
   '/news': typeof NewsRoute
   '/notifications': typeof NotificationsRoute
@@ -383,6 +392,7 @@ export interface FileRouteTypes {
     | '/landing'
     | '/live'
     | '/messages'
+    | '/models'
     | '/more'
     | '/news'
     | '/notifications'
@@ -423,6 +433,7 @@ export interface FileRouteTypes {
     | '/landing'
     | '/live'
     | '/messages'
+    | '/models'
     | '/more'
     | '/news'
     | '/notifications'
@@ -463,6 +474,7 @@ export interface FileRouteTypes {
     | '/landing'
     | '/live'
     | '/messages'
+    | '/models'
     | '/more'
     | '/news'
     | '/notifications'
@@ -504,6 +516,7 @@ export interface RootRouteChildren {
   LandingRoute: typeof LandingRoute
   LiveRoute: typeof LiveRoute
   MessagesRoute: typeof MessagesRoute
+  ModelsRoute: typeof ModelsRoute
   MoreRoute: typeof MoreRoute
   NewsRoute: typeof NewsRoute
   NotificationsRoute: typeof NotificationsRoute
@@ -666,6 +679,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof MessagesRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/models': {
+      id: '/models'
+      path: '/models'
+      fullPath: '/models'
+      preLoaderRoute: typeof ModelsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/more': {
       id: '/more'
       path: '/more'
@@ -816,6 +836,7 @@ const rootRouteChildren: RootRouteChildren = {
   LandingRoute: LandingRoute,
   LiveRoute: LiveRoute,
   MessagesRoute: MessagesRoute,
+  ModelsRoute: ModelsRoute,
   MoreRoute: MoreRoute,
   NewsRoute: NewsRoute,
   NotificationsRoute: NotificationsRoute,
