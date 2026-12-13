@@ -2,7 +2,6 @@ import { createRootRoute, HeadContent, Outlet, Scripts } from "@tanstack/react-r
 import { AuthProvider } from "@/lib/auth/provider";
 import { PageLoad } from "@/components/page-load";
 import { PageShell } from "@/components/page-transition";
-import { GlassDock } from "@/components/dock";
 import { TypeFit } from "@/components/type-fit";
 import { PreviewHostBridge } from "@/components/preview-host-bridge";
 import appCss from "../styles.css?url";
@@ -64,7 +63,6 @@ export const Route = createRootRoute({
           <PageShell>
             <Outlet />
           </PageShell>
-          <GlassDock />
           <PageLoad />
         </AuthProvider>
         <Scripts />

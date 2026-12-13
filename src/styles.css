@@ -570,146 +570,7 @@
   opacity: 1;
 }
 
-.dock {
-  --glide: 0px;
-  position: fixed;
-  bottom: calc(0.9rem + env(safe-area-inset-bottom));
-  left: 50%;
-  z-index: 40;
-  width: min(92vw, 22rem);
-  height: 3.9rem;
-  transform: translateX(-50%);
-  transition:
-    width 0.5s cubic-bezier(0.22, 1, 0.36, 1),
-    height 0.3s cubic-bezier(0.22, 1, 0.36, 1),
-    transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
-}
-.dock.is-compact { width: min(20rem, 90vw); height: calc(min(20rem, 90vw) * 0.4); }
-.dock.is-holding { transform: translateX(-50%) scale(0.97); }
-/* Bottom app bar: near-opaque dark capsule, active tab as a solid primary pill. */
-.dock-glass {
-  position: relative;
-  display: flex;
-  height: 100%;
-  align-items: center;
-  justify-content: center;
-  overflow: hidden;
-  border-radius: 999px;
-  border: 1px solid oklch(100% 0 0 / 7%);
-  background: oklch(17% 0.006 260 / 94%);
-  -webkit-backdrop-filter: blur(26px) saturate(150%);
-  backdrop-filter: blur(26px) saturate(150%);
-  box-shadow:
-    0 18px 38px -20px oklch(0% 0 0 / 90%),
-    inset 0 1px 0 oklch(100% 0 0 / 7%);
-}
-.dock-glass::before {
-  display: none;
-}
-.dock-links {
-  display: flex;
-  width: 100%;
-  height: 100%;
-  align-items: center;
-  justify-content: space-evenly;
-  padding: 0 0.55rem;
-  transition: opacity 0.22s ease;
-}
-.dock.is-compact .dock-links {
-  position: absolute;
-  opacity: 0;
-  pointer-events: none;
-}
-.dock-link {
-  position: relative;
-  display: flex;
-  width: 3.4rem;
-  height: 2.9rem;
-  align-items: center;
-  justify-content: center;
-  border-radius: 999px;
-  color: oklch(98% 0 0 / 52%);
-  transition:
-    color 0.2s ease,
-    background 0.24s ease,
-    transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
-}
-.dock-link.is-on,
-.dock-link.is-active {
-  color: var(--color-primary-foreground);
-  background: var(--color-primary);
-  box-shadow: 0 8px 20px -10px color-mix(in oklab, var(--color-primary) 65%, transparent);
-}
-.dock svg {
-  width: 21px;
-  height: 21px;
-}
-.dock-badge {
-  position: absolute;
-  top: 0.16rem;
-  right: 0.48rem;
-  display: grid;
-  min-width: 1.05rem;
-  height: 1.05rem;
-  padding: 0 0.22rem;
-  place-items: center;
-  border-radius: 999px;
-  background: var(--color-primary);
-  color: var(--color-primary-foreground);
-  font-size: 0.55rem;
-  font-weight: 800;
-  font-variant-numeric: tabular-nums;
-  line-height: 1;
-}
-.dock-link.is-on .dock-badge,
-.dock-link.is-active .dock-badge {
-  background: oklch(15% 0.02 130);
-  color: var(--color-primary);
-}
-.dock-mark {
-  position: absolute;
-  inset: 0;
-  display: grid;
-  place-items: center;
-  border: 0;
-  background: transparent;
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity 0.28s ease;
-}
-.dock.is-compact .dock-mark {
-  opacity: 1;
-  pointer-events: auto;
-}
-.carve,
-.carve-refract {
-  width: 8.8rem;
-  height: 2.27rem;
-  -webkit-mask: url(/vantage-script.png) center / contain no-repeat;
-  mask: url(/vantage-script.png) center / contain no-repeat;
-}
-.carve {
-  background-image: linear-gradient(
-    105deg,
-    oklch(100% 0 0 / 8%) 0%,
-    color-mix(in oklab, var(--color-accent) 75%, white) 28%,
-    oklch(100% 0 0 / 18%) 48%,
-    color-mix(in oklab, var(--color-primary) 85%, white) 72%,
-    oklch(100% 0 0 / 10%) 100%
-  );
-  background-size: 220% 100%;
-  background-position: var(--glide) 0;
-  filter:
-    drop-shadow(0 1px 0 oklch(100% 0 0 / 75%))
-    drop-shadow(0 -1px 0 oklch(0% 0 0 / 55%));
-}
-.carve-refract {
-  position: absolute;
-  background: linear-gradient(90deg, var(--color-accent), transparent 40%, var(--color-primary));
-  opacity: 0.55;
-  transform: translate(1.5px, 1px);
-  filter: blur(1.2px);
-}
+
 .chat-screen {
   position: fixed;
   left: 50%;
@@ -1482,7 +1343,7 @@
   .glass-pane-strong::before,
   .glass-pane-soft::before,
   .glass-pane-vivid::before { animation: none; }
-  .dock { transition: none; }
+
   .faq-chevron { transition: none; }
   .hover-lift, .card-lift, .tap-scale, .glass-nav-item { transform: none; }
   .glow-accent::before { display: none; }
