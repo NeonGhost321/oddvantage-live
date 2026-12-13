@@ -1,3 +1,4 @@
+import React from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { Shell } from "@/components/shell";
 import { Assistant } from "@/components/assistant";
@@ -12,6 +13,7 @@ import { StatsTab } from "@/components/match/stats-tab";
 import { byId, edgeOf, pct } from "@/lib/board";
 import { asMatchTab, type MatchTab } from "@/lib/match-tabs";
 import { usePrefs } from "@/lib/prefs";
+import { getMatchPrediction, formatProb } from "@/lib/ml/prediction-client";
 
 export const Route = createFileRoute("/match/$eventId")({
   validateSearch: (search: Record<string, unknown>) => {
@@ -22,6 +24,30 @@ export const Route = createFileRoute("/match/$eventId")({
 });
 
 function AiTab({ event }: { event: NonNullable<ReturnType<typeof byId>> }) {
+  const [prediction, setPrediction] = React.useState<{
+    probs: [number, number, number];
+    confidence: number;
+    source: string;
+  } | null>(null);
+  const [loading, setLoading] = React.useState(true);
+
+  React.useEffect(() => {
+    let cancelled = false;
+    getMatchPrediction(event.id).then((pred) => {
+      if (!cancelled) {
+        setPrediction({
+          probs: pred.probs,
+          confidence: pred.confidence,
+          source: pred.source,
+        });
+        setLoading(false);
+      }
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, [event.id]);
+
   const edge = edgeOf(event.model, event.odds);
   const band =
     edge >= 0.05
@@ -29,6 +55,11 @@ function AiTab({ event }: { event: NonNullable<ReturnType<typeof byId>> }) {
       : edge >= 0.02
         ? { label: "TRIM", body: "A lean exists, but it is thin — size it smaller than a hold." }
         : { label: "SCRATCH", body: "The edge is too thin versus the price right now. Pass, or wait for movement." };
+
+  const modelProb = prediction?.probs[0] ?? event.model;
+  const drawProb = prediction?.probs[1] ?? (1 - event.model - 0.1);
+  const awayProb = prediction?.probs[2] ?? 0.1;
+
   return (
     <>
       <Panel className="p-4">
@@ -37,13 +68,32 @@ function AiTab({ event }: { event: NonNullable<ReturnType<typeof byId>> }) {
           <span className="rounded-full bg-primary/15 px-2.5 py-0.5 font-mono text-[0.55rem] font-semibold uppercase tracking-wider text-primary">
             {band.label}
           </span>
+          {loading ? (
+            <span className="text-[0.6rem] text-muted-foreground">Loading model…</span>
+          ) : (
+            <span className={`text-[0.6rem] font-mono ${prediction?.source === "server" ? "text-primary" : "text-muted-foreground"}`}>
+              {prediction?.source === "server" ? "LIVE MODEL" : "SAMPLE DATA"}
+            </span>
+          )}
         </div>
         <p className="mt-2 text-[0.78rem] leading-relaxed text-muted-foreground">{event.why}</p>
         <div className="mt-3 grid grid-cols-3 gap-2 text-center">
           {[
-            ["Model", pct(event.model, 1)],
+            ["Model", formatProb(modelProb)],
             ["Implied", pct(1 / event.odds, 1)],
             ["Edge", `${edge >= 0 ? "+" : ""}${pct(edge, 1)}`],
+          ].map(([label, value]) => (
+            <div key={label} className="rounded-xl bg-surface-2/70 p-2.5">
+              <p className="font-mono text-[0.55rem] uppercase tracking-wider text-muted-foreground">{label}</p>
+              <p className="mt-1 font-mono text-[1rem] font-semibold tabular-nums">{value}</p>
+            </div>
+          ))}
+        </div>
+        <div className="mt-3 grid grid-cols-3 gap-2 text-center">
+          {[
+            ["Home", formatProb(modelProb)],
+            ["Draw", formatProb(drawProb)],
+            ["Away", formatProb(awayProb)],
           ].map(([label, value]) => (
             <div key={label} className="rounded-xl bg-surface-2/70 p-2.5">
               <p className="font-mono text-[0.55rem] uppercase tracking-wider text-muted-foreground">{label}</p>
@@ -70,7 +120,7 @@ function AiTab({ event }: { event: NonNullable<ReturnType<typeof byId>> }) {
       </Panel>
       <section className="mt-3">
         <Assistant
-          seed={`Explain the ${event.selection} pick in ${event.home} vs ${event.away}. Model probability ${(event.model * 100).toFixed(1)}%, odds ${event.odds.toFixed(2)}. Why: ${event.why}`}
+          seed={`Explain the ${event.selection} pick in ${event.home} vs ${event.away}. Model probability ${(modelProb * 100).toFixed(1)}%, odds ${event.odds.toFixed(2)}. Why: ${event.why}`}
         />
       </section>
     </>

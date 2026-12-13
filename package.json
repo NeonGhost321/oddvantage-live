@@ -8,7 +8,7 @@
   },
   "scripts": {
     "dev": "node scripts/with-app-env.mjs vite dev --host 0.0.0.0 --port 8080",
-    "build": "node scripts/with-app-env.mjs vite build && npm run db:migrate",
+    "build": "npm run build-predictions && node scripts/with-app-env.mjs vite build && npm run db:migrate",
     "db:migrate": "node scripts/migrate.mjs",
     "build:dev": "node scripts/with-app-env.mjs vite build --mode development",
     "build:pages": "node scripts/build-pages.mjs",
@@ -18,6 +18,7 @@
     "train": "tsx scripts/train.ts",
     "evaluate": "tsx scripts/evaluate.ts",
     "ingest-all": "tsx scripts/ingest-all.ts",
+    "build-predictions": "tsx scripts/build-predictions.ts",
     "preview": "node scripts/with-app-env.mjs vite preview",
     "preview:restart": "node scripts/preview.mjs restart",
     "preview:stop": "node scripts/preview.mjs stop",

@@ -1,3 +1,4 @@
+import React from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { format, parseISO } from "date-fns";
 import { Search, Star } from "lucide-react";
@@ -8,6 +9,8 @@ import { FEED } from "@/lib/insights";
 import { usePrefs } from "@/lib/prefs";
 import { useUI } from "@/lib/ui-store";
 import { cn } from "@/lib/cn";
+import { getMatchPrediction, formatProb } from "@/lib/ml/prediction-client";
+import { edgeOf } from "@/lib/board";
 
 type View = "all" | "live" | "following";
 
@@ -30,6 +33,18 @@ function MatchRow({ event }: { event: Fixture }) {
   const toggleFollow = usePrefs((s) => s.toggleFollow);
   const status = statusText(event);
   const score = event.score;
+  const [prediction, setPrediction] = React.useState<{ probs: [number, number, number]; confidence: number } | null>(null);
+
+  React.useEffect(() => {
+    let cancelled = false;
+    getMatchPrediction(event.id).then((pred) => {
+      if (!cancelled) setPrediction({ probs: pred.probs, confidence: pred.confidence });
+    });
+    return () => { cancelled = true; };
+  }, [event.id]);
+
+  const modelProb = prediction?.probs[0] ?? event.model;
+  const edge = edgeOf(event.model, event.odds);
 
   return (
     <div className="flex items-stretch border-b border-border/25 last:border-0">
@@ -58,9 +73,14 @@ function MatchRow({ event }: { event: Fixture }) {
             <span className="truncate text-[0.8rem] text-muted-foreground">{event.away}</span>
           </div>
         </div>
-        <div className="w-6 shrink-0 space-y-0.5 text-right font-mono text-[0.76rem] font-semibold tabular-nums">
-          <p>{score ? score[0] : "–"}</p>
-          <p className="text-muted-foreground">{score ? score[1] : "–"}</p>
+        <div className="w-20 shrink-0 space-y-0.5 text-right font-mono text-[0.7rem] font-semibold tabular-nums">
+          <div className="flex items-baseline gap-1">
+            <p>{score ? score[0] : "–"}</p>
+            <p className="text-[0.55rem] text-muted-foreground">{score ? score[1] : "–"}</p>
+          </div>
+          <div className={`text-[0.62rem] ${edge >= 0.05 ? "text-primary" : "text-muted-foreground"}`}>
+            {formatProb(modelProb)}
+          </div>
         </div>
       </Link>
       <button
