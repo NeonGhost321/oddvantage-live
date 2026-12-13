@@ -32,8 +32,8 @@ export function GlassDock() {
       glide.current = y % 160;
       dock?.style.setProperty("--glide", `${glide.current}px`);
       if (y <= 12) setCompact(false);
-      else if (y > last + 6) setCompact(true);
-      else if (y < last - 6) setCompact(false);
+      else if (y > last + 12) setCompact(true);
+      else if (y < last - 12) setCompact(false);
       last = y;
     };
     window.addEventListener("scroll", onScroll, { passive: true, capture: true });

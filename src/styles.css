@@ -584,7 +584,7 @@
     height 0.3s cubic-bezier(0.22, 1, 0.36, 1),
     transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
 }
-.dock.is-compact { width: 11.5rem; height: 3.7rem; }
+.dock.is-compact { width: min(20rem, 90vw); height: calc(min(20rem, 90vw) * 0.4); }
 .dock.is-holding { transform: translateX(-50%) scale(0.97); }
 /* Bottom app bar: near-opaque dark capsule, active tab as a solid primary pill. */
 .dock-glass {
