@@ -16,6 +16,7 @@
     "load": "tsx scripts/load.ts",
     "export-training": "tsx scripts/export-training.ts",
     "train": "tsx scripts/train.ts",
+    "evaluate": "tsx scripts/evaluate.ts",
     "preview": "node scripts/with-app-env.mjs vite preview",
     "preview:restart": "node scripts/preview.mjs restart",
     "preview:stop": "node scripts/preview.mjs stop",
