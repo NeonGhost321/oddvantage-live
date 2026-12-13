@@ -22,6 +22,7 @@ import { join } from "node:path";
 
 const args = process.argv.slice(2);
 const parsed: Record<string, string> = {};
+const bareFlags: string[] = [];
 for (let i = 0; i < args.length; i += 1) {
   const a = args[i];
   if (a.startsWith("--") && a.includes("=")) {
@@ -30,8 +31,11 @@ for (let i = 0; i < args.length; i += 1) {
   } else if (a.startsWith("--") && i + 1 < args.length && !args[i + 1].startsWith("--")) {
     parsed[a.replace(/^--/, "")] = args[i + 1];
     i += 1;
+  } else if (a.startsWith("--")) {
+    bareFlags.push(a);
   }
 }
+const hasFlag = (flag: string) => bareFlags.includes(flag);
 
 const BRONZE_ROOT = "data/bronze";
 
@@ -226,7 +230,7 @@ async function main() {
   const season = parsed.season;
   const league = parsed.league;
 
-  if (parsed.all) {
+  if (hasFlag("--full-backfill")) {
     await loadAll();
     return;
   }
@@ -234,7 +238,7 @@ async function main() {
   if (!source || !dataset || !season) {
     console.error(
       "Usage: npx tsx scripts/load.ts --source <src> --dataset <ds> --season <season> [--league <league>]\n" +
-        "       npx tsx scripts/load.ts --all",
+        "       npx tsx scripts/load.ts --full-backfill",
     );
     process.exit(1);
   }
