@@ -22,6 +22,7 @@ artifacts/
 screenshots/
 attachments/
 public/downloads/
+data/
 *.log
 
 # OS / editor
