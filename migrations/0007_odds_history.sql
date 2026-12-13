@@ -1,6 +1,5 @@
 -- App schema: odds history & betting markets (Skill 1 — Data Engineering & Backfill)
 -- 0007_odds_history.sql
---
 -- Open→close odds snapshots per bookmaker, plus devigged fair probabilities.
 -- This is the market signal layer that anchors model evaluation (CLV, calibration).
 
@@ -9,12 +8,12 @@ create table if not exists odds_snapshots (
   id text not null primary key,
   match_id text not null references matches (id) on delete cascade,
   bookmaker text not null,
-  market text not null,                      -- match_result | over_under_2_5 | btts | correct_score | ...
-  selection text not null,                   -- home | draw | away | over | under | yes | no | 0-0 | ...
+  market text not null,
+  selection text not null,
   odds_decimal double precision not null check (odds_decimal > 0),
-  captured_at timestamptz not null,          -- when the odds were observed
-  is_closing boolean not null default false, -- true for the final pre-kickoff snapshot
-  source text not null,                      -- "the-odds-api" | "radar" | "pinnacle" | ...
+  captured_at timestamptz not null,
+  is_closing boolean not null default false,
+  source text not null,
   external_ids jsonb not null default '{}'::jsonb,
   created_at timestamptz default CURRENT_TIMESTAMP not null
 );
@@ -30,11 +29,11 @@ create table if not exists betting_markets (
   match_id text not null references matches (id) on delete cascade,
   market text not null,
   selection text not null,
-  raw_odds double precision not null,        -- best available (or consensus) decimal odds
-  overround double precision not null default 0,  -- sum(1/odds) - 1 across the market
+  raw_odds double precision not null,
+  overround double precision not null default 0,
   fair_probability double precision not null check (fair_probability >= 0 and fair_probability <= 1),
-  method text not null default 'proportional',  -- proportional | shin | logarithmic | ...
-  source text not null,                      -- which odds feed provided the raw odds
+  method text not null default 'proportional',
+  source text not null,
   captured_at timestamptz not null,
   created_at timestamptz default CURRENT_TIMESTAMP not null,
   unique (match_id, market, selection, source, captured_at)
@@ -49,10 +48,10 @@ create table if not exists team_strength (
   team_id text not null references teams (id) on delete cascade,
   league_id text not null references leagues (id) on delete cascade,
   season_id text not null references seasons (id) on delete cascade,
-  as_of_date date not null,                  -- rating valid as of this date
+  as_of_date date not null,
   elo_rating double precision not null default 1500,
-  attack_rating double precision not null default 1.0,   -- xG-based attack strength
-  defence_rating double precision not null default 1.0,  -- xG-based defence strength
+  attack_rating double precision not null default 1.0,
+  defence_rating double precision not null default 1.0,
   home_advantage double precision not null default 1.0,
   matches_played integer not null default 0,
   updated_at timestamptz default CURRENT_TIMESTAMP not null,
@@ -67,7 +66,7 @@ create table if not exists league_tables (
   id text not null primary key,
   league_id text not null references leagues (id) on delete cascade,
   season_id text not null references seasons (id) on delete cascade,
-  matchday integer not null,                 -- or round number / week
+  matchday integer not null,
   as_of_date date not null,
   team_id text not null references teams (id) on delete cascade,
   position integer not null,

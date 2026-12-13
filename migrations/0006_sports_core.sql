@@ -1,18 +1,17 @@
 -- App schema: core sports data model (Skill 1 — Data Engineering & Backfill)
 -- 0006_sports_core.sql
---
 -- Canonical entities: teams, leagues, seasons, matches, events, lineups.
 -- Every table is append-friendly and keyed by external source IDs so the same
 -- match can be joined across football-data.co.uk, StatsBomb, odds APIs, etc.
 
 -- Canonical teams (deduplicated across sources via entity resolution)
 create table if not exists teams (
-  id text not null primary key,            -- ODD-Vantage canonical team id
+  id text not null primary key,
   name text not null,
   short_name text not null,
   country text not null,
   sport text not null check (sport in ('Football','Basketball','Tennis','Golf','NFL','Ice hockey','Cricket','MMA')),
-  external_ids jsonb not null default '{}'::jsonb,  -- { "football-data": "66", "api-football": "529", ... }
+  external_ids jsonb not null default '{}'::jsonb,
   created_at timestamptz default CURRENT_TIMESTAMP not null,
   updated_at timestamptz default CURRENT_TIMESTAMP not null
 );
@@ -26,7 +25,7 @@ create table if not exists leagues (
   name text not null,
   country text not null,
   sport text not null check (sport in ('Football','Basketball','Tennis','Golf','NFL','Ice hockey','Cricket','MMA')),
-  season_structure text not null default 'aug-jul',  -- aug-jul, jan-dec, split, tournament
+  season_structure text not null default 'aug-jul',
   external_ids jsonb not null default '{}'::jsonb,
   active boolean not null default true,
   created_at timestamptz default CURRENT_TIMESTAMP not null
@@ -39,7 +38,7 @@ create index if not exists leagues_country_idx on leagues (country);
 create table if not exists seasons (
   id text not null primary key,
   league_id text not null references leagues (id) on delete cascade,
-  label text not null,                       -- e.g. "2025/26", "2026"
+  label text not null,
   start_date date not null,
   end_date date not null,
   external_ids jsonb not null default '{}'::jsonb,
@@ -50,21 +49,21 @@ create index if not exists seasons_league_idx on seasons (league_id);
 
 -- Matches (canonical, one row per fixture)
 create table if not exists matches (
-  id text not null primary key,              -- ODD-Vantage canonical match id
+  id text not null primary key,
   league_id text not null references leagues (id) on delete cascade,
   season_id text references seasons (id) on delete set null,
   home_id text not null references teams (id) on delete restrict,
   away_id text not null references teams (id) on delete restrict,
   kickoff_utc timestamptz not null,
-  status text not null default 'upcoming',   -- upcoming | live | finished | postponed | cancelled
+  status text not null default 'upcoming',
   home_score integer,
   away_score integer,
-  minute text,                               -- e.g. "63'" for live matches
+  minute text,
   venue text,
   referee text,
   weather jsonb default '{}'::jsonb,
   attendance integer,
-  external_ids jsonb not null default '{}'::jsonb,  -- { "football-data": "391822", ... }
+  external_ids jsonb not null default '{}'::jsonb,
   created_at timestamptz default CURRENT_TIMESTAMP not null,
   updated_at timestamptz default CURRENT_TIMESTAMP not null,
   check (home_id <> away_id)
@@ -83,13 +82,13 @@ create table if not exists match_events (
   match_id text not null references matches (id) on delete cascade,
   minute integer not null,
   second integer default 0,
-  type text not null,                        -- goal | own_goal | penalty | yellow | red | sub | var | ...
+  type text not null,
   team_id text references teams (id) on delete set null,
-  player_id text,                            -- resolved to canonical player id where available
+  player_id text,
   player_name text,
-  xg double precision,                       -- expected goals on the shot (null for non-shots)
+  xg double precision,
   xg_assist double precision,
-  outcome text,                              -- goal | saved | blocked | off_target | ...
+  outcome text,
   external_ids jsonb not null default '{}'::jsonb,
   created_at timestamptz default CURRENT_TIMESTAMP not null
 );
@@ -105,7 +104,7 @@ create table if not exists lineups (
   team_id text not null references teams (id) on delete restrict,
   player_id text not null,
   player_name text not null,
-  position text not null,                    -- GK | DEF | MID | FWD (football) or sport-specific
+  position text not null,
   starter boolean not null default true,
   minutes_played integer,
   jersey_number integer,
@@ -121,14 +120,14 @@ create index if not exists lineups_player_idx on lineups (player_id);
 -- Entity resolution log: maps external source ids to canonical ids (audit trail)
 create table if not exists entity_resolution (
   id text not null primary key,
-  source text not null,                      -- "football-data" | "api-football" | "statsbomb" | ...
-  external_type text not null,               -- "team" | "league" | "match" | "player"
+  source text not null,
+  external_type text not null,
   external_id text not null,
-  canonical_type text not null,              -- "team" | "league" | "match" | ...
+  canonical_type text not null,
   canonical_id text not null,
   confidence double precision not null default 1.0,
   resolved_at timestamptz default CURRENT_TIMESTAMP not null,
-  method text not null default 'exact',      -- exact | fuzzy | manual
+  method text not null default 'exact',
   unique (source, external_type, external_id)
 );
 
@@ -138,16 +137,16 @@ create index if not exists entity_resolution_source_idx on entity_resolution (so
 create table if not exists ingestion_log (
   id text not null primary key,
   source text not null,
-  dataset text not null,                     -- "fixtures" | "odds" | "events" | "lineups" | "tables"
+  dataset text not null,
   season_label text,
   league_id text references leagues (id) on delete set null,
   fetched_at timestamptz default CURRENT_TIMESTAMP not null,
   records_seen integer not null default 0,
   records_inserted integer not null default 0,
   records_updated integer not null default 0,
-  status text not null default 'ok',         -- ok | partial | failed
+  status text not null default 'ok',
   error_message text,
-  etag text,                                 -- source ETag / Last-Modified for conditional re-fetch
+  etag text,
   unique (source, dataset, season_label, league_id)
 );
 

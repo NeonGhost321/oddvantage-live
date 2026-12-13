@@ -10,7 +10,7 @@ create table if not exists ml_model_artifacts (
   version text not null,
   sport text not null check (sport in ('Football','Basketball','Tennis','Golf','NFL','Ice hockey','Cricket','MMA')),
   architecture text not null check (architecture in ('tabtransformer','cnn_transformer','lightgbm','ensemble')),
-  backend text not null default 'onnx', -- onnx | tfjs | baseline
+  backend text not null default 'onnx',
   created_at timestamptz default CURRENT_TIMESTAMP not null,
   training_matches integer not null default 0,
   validation_matches integer not null default 0,
@@ -19,19 +19,19 @@ create table if not exists ml_model_artifacts (
   rps double precision,
   ece double precision,
   accuracy double precision,
-  artifact_path text not null,      -- path to model file (ONNX / TF.js)
-  vocabulary_path text not null,    -- path to FeatureVocabulary JSON
-  continuous_stats_path text,       -- path to normalization stats JSON
-  is_active boolean not null default false, -- only one active model per sport
+  artifact_path text not null,
+  vocabulary_path text not null,
+  continuous_stats_path text,
+  is_active boolean not null default false,
   deployed_at timestamptz,
-  created_by text not null default 'system',
+  created_by text not null default 'system'
 );
 
 create index if not exists ml_artifacts_sport_idx on ml_model_artifacts (sport);
 create index if not exists ml_artifacts_active_idx on ml_model_artifacts (is_active);
 create index if not exists ml_artifacts_created_idx on ml_model_artifacts (created_at);
 
--- Model predictions log (for evaluation / CLV tracking).
+-- Model predictions log (for evaluation / CLV tracking)
 create table if not exists ml_predictions (
   id text not null primary key,
   model_id text not null references ml_model_artifacts (model_id) on delete cascade,
@@ -41,8 +41,8 @@ create table if not exists ml_predictions (
   away_win_prob double precision not null check (away_win_prob >= 0 and away_win_prob <= 1),
   confidence double precision not null check (confidence >= 0 and confidence <= 1),
   predicted_at timestamptz default CURRENT_TIMESTAMP not null,
-  actual_result text, -- home_win | draw | away_win (filled after match ends)
-  clv double precision, -- closing line value if a bet was placed
+  actual_result text,
+  clv double precision
 );
 
 create index if not exists ml_predictions_model_idx on ml_predictions (model_id);
