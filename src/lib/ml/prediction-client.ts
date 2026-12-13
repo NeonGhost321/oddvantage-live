@@ -10,7 +10,7 @@
  * fetch of the static predictions.json file.
  */
 
-import { getPrediction } from "@/routes/api/prediction.$matchId";
+import { getPrediction } from "@/lib/prediction.functions";
 
 const PREDICTIONS_JSON_PATH = "/api/predictions.json";
 let staticCache: Record<string, any> | null = null;

@@ -1,33 +1,19 @@
 /**
- * Skill 2 + 3 — Prediction API route.
+ * Skill 2 + 3 — Prediction server function.
  *
  * Serves model predictions for a specific match.
  *
  * Online (Vercel): Reads from the database (ml_predictions table) if available,
  * falls back to the static public/api/predictions.json file.
  * Offline (dev): Reads from public/api/predictions.json (PGLite has no predictions table yet).
- * GitHub Pages: Client-side fetches public/api/predictions.json directly.
- *
- * Route: /api/prediction/$matchId
+ * GitHub Pages: Client-side fetches public/api/predictions.json directly (see prediction-client.ts).
  */
 
 import { createServerFn } from "@tanstack/react-start";
 import { readFileSync, existsSync } from "node:fs";
 import { join } from "node:path";
-import type { Sql } from "@/lib/db";
 
 const PREDICTIONS_PATH = join(process.cwd(), "public", "api", "predictions.json");
-
-let predictionsCache: Record<string, any> | null = null;
-
-function loadPredictionsFromFile(): Record<string, any> {
-  if (predictionsCache) return predictionsCache;
-  if (existsSync(PREDICTIONS_PATH)) {
-    predictionsCache = JSON.parse(readFileSync(PREDICTIONS_PATH, "utf8")) as Record<string, any>;
-    return predictionsCache;
-  }
-  return {};
-}
 
 export const getPrediction = createServerFn({ method: "GET" })
   .validator((input: unknown) => {
@@ -43,7 +29,8 @@ export const getPrediction = createServerFn({ method: "GET" })
 
     // Try database first (online/Vercel)
     try {
-      const sql = await (await import("@/lib/db")).getSql() as Sql;
+      const { getSql } = await import("@/lib/db");
+      const sql = await getSql();
       const rows = await sql.query<{
         match_id: string;
         home_win_prob: number;
@@ -70,16 +57,20 @@ export const getPrediction = createServerFn({ method: "GET" })
     }
 
     // Fall back to static predictions.json
-    const predictions = loadPredictionsFromFile();
-    const pred = predictions[matchId];
-    if (pred) {
-      return {
-        matchId: pred.matchId,
-        probs: pred.probs,
-        confidence: pred.confidence,
-        predictedAt: pred.createdAt,
-        source: "static",
-      };
+    if (existsSync(PREDICTIONS_PATH)) {
+      const predictions: Record<string, any> = JSON.parse(
+        readFileSync(PREDICTIONS_PATH, "utf8"),
+      );
+      const pred = predictions[matchId];
+      if (pred) {
+        return {
+          matchId: pred.matchId,
+          probs: pred.probs,
+          confidence: pred.confidence,
+          predictedAt: pred.createdAt,
+          source: "static",
+        };
+      }
     }
 
     throw new Error(`No prediction found for match ${matchId}`);
