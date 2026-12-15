@@ -11,9 +11,13 @@ import {
   TrendingUp,
   Zap,
 } from "lucide-react";
+import { useState } from "react";
 import { Shell } from "@/components/shell";
 import { ScrollReveal } from "@/components/scroll-reveal";
 import { SplashGate } from "@/components/splash-gate";
+import { DisclaimerGate } from "@/components/disclaimer-gate";
+import { Onboarding } from "@/components/onboarding";
+import { useAccounts, useSessionUser } from "@/lib/accounts";
 import { Chip, DemoTag, Panel, Section, Stat, TierBadge } from "@/components/app-ui";
 import { edgeOf, NEWS, pct, upcomingWindow } from "@/lib/board";
 import { usePrefs } from "@/lib/prefs";
@@ -40,10 +44,28 @@ function Home() {
   const board = upcomingWindow();
   const live = board.filter((f) => f.status === "live");
   const topEdges = [...board].sort((a, b) => edgeOf(b.model, b.odds) - edgeOf(a.model, a.odds)).slice(0, 3);
+  const sessionUser = useSessionUser();
+  const completeOnboarding = useAccounts((s) => s.completeOnboarding);
+  const [onboardingDone, setOnboardingDone] = useState(false);
+  const showOnboarding = Boolean(sessionUser && !sessionUser.onboarded && !onboardingDone);
 
   return (
     <>
       <SplashGate />
+      <DisclaimerGate />
+      {showOnboarding && sessionUser && (
+        <Onboarding
+          name={sessionUser.name}
+          onDone={(data) => {
+            completeOnboarding(data);
+            if (data.sport) {
+              const has = usePrefs.getState().sports.includes(data.sport);
+              if (!has) usePrefs.getState().toggleSport(data.sport);
+            }
+            setOnboardingDone(true);
+          }}
+        />
+      )}
     <Shell title="Today's desk" subtitle="Model vs market" wide>
       <ScrollReveal>
       <section className="glass relative overflow-hidden rounded-2xl p-4">

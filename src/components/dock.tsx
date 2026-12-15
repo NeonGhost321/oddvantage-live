@@ -185,7 +185,7 @@ export function GlassDock() {
 
   return (
     <>
-      <div className={cn("amp-dock", shrunk && "is-shrunk")}>
+      <div className={cn("amp-dock", shrunk && "is-shrunk")} data-onboard="dock">
         <nav
           className={cn("amp-nav amp-glass", holding && "is-holding", refract && "is-refract")}
           aria-label={shrunk ? "Primary. Hold to open the assistant" : "Primary"}
