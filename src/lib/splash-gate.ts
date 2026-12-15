@@ -5,6 +5,6 @@ export function markSplashShown() {
   shownAt = Date.now();
 }
 
-export function splashRecentlyShown(windowMs = 6000) {
+export function splashRecentlyShown(windowMs = 9000) {
   return shownAt > 0 && Date.now() - shownAt < windowMs;
 }

@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { markSplashShown, splashRecentlyShown } from "@/lib/splash-gate";
-import { asset } from "@/lib/asset";
+import { SplashScreen, SPLASH_DURATION_MS, SPLASH_REDUCED_MS } from "@/components/splash-screen";
 
 /** Full splash replayed on cold load / refresh / revisit of Landing and Home. */
 export function SplashGate() {
@@ -13,7 +13,7 @@ export function SplashGate() {
     if (!shouldShow) return;
     markSplashShown();
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const total = reduced ? 800 : 3000;
+    const total = reduced ? SPLASH_REDUCED_MS : SPLASH_DURATION_MS;
     timers.current.push(window.setTimeout(() => setLeaving(true), total - 450));
     timers.current.push(window.setTimeout(() => setGone(true), total));
     const stash = timers.current;
@@ -35,34 +35,7 @@ export function SplashGate() {
       aria-label="ODD Vantage is opening. Skip"
       onClick={skip}
     >
-      <img src={asset("odd-logo.jpg")} alt="" className="splash-poster" aria-hidden="true" />
-      <svg className="cine-pitch" viewBox="0 0 400 260" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-        <g fill="none" stroke="currentColor" strokeWidth="1">
-          <rect x="12" y="12" width="376" height="236" rx="2" />
-          <path d="M200 12v236" />
-          <circle cx="200" cy="130" r="46" />
-          <circle cx="200" cy="130" r="2.5" fill="currentColor" stroke="none" />
-          <rect x="12" y="70" width="44" height="120" />
-          <rect x="344" y="70" width="44" height="120" />
-          <path d="M56 98a58 58 0 0 1 0 64M344 98a58 58 0 0 0 0 64" />
-          {/* Corner pitch markers matching the uploaded logo outlines */}
-          <path d="M12,12 L24,12 L12,24 Z" />
-          <path d="M388,12 L376,12 L388,24 Z" />
-          <path d="M12,248 L24,248 L12,236 Z" />
-          <path d="M388,248 L376,248 L388,236 Z" />
-        </g>
-      </svg>
-      <span className="cine-glow" aria-hidden />
-      <span className="cine-line" aria-hidden />
-      <span className="cine-streak s1" aria-hidden />
-      <span className="cine-streak s2" aria-hidden />
-      <span className="cine-streak s3" aria-hidden />
-      <span className="cine-ring" aria-hidden />
-      <span className="cine-kicker">Sports intelligence</span>
-      <span className="cine-sub">Model · Market · Match</span>
-      <span className="cine-track" aria-hidden>
-        <span className="cine-fill" />
-      </span>
+      <SplashScreen />
     </button>
   );
 }

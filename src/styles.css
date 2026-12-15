@@ -204,6 +204,144 @@
   opacity: 0.92;
   animation: odd-fade 0.9s ease both;
 }
+/* Act-2 poster: logo reduced 35% vs the old full-bleed poster (65% height,
+   centred), fading in slowly from black starting at 2s. */
+.splash-poster--reduced {
+  inset: auto;
+  left: 50%;
+  top: 50%;
+  width: auto;
+  height: 65%;
+  max-width: 92vw;
+  aspect-ratio: 1512 / 2688;
+  object-fit: cover;
+  transform: translate(-50%, -50%);
+  animation: splash-logo-in 1.6s ease 2s both;
+}
+@keyframes splash-logo-in {
+  from { opacity: 0; transform: translate(-50%, -50%) scale(0.985); filter: blur(6px); }
+  to { opacity: 0.92; transform: translate(-50%, -50%) scale(1); filter: blur(0); }
+}
+/* Act-2 wrapper: stays invisible through the Apollo act + black beat
+   (0–2s of the 5.6s sequence), then fades up from black. */
+.splash-odd-act {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  animation: splash-odd-act 5.6s ease both;
+}
+@keyframes splash-odd-act {
+  0%, 35.7% { opacity: 0; }
+  46% { opacity: 1; }
+  100% { opacity: 1; }
+}
+/* Act 1: ApolloT3ch.inc over full-bleed black. The mark soft-fades in,
+   holds to 1.5s, then the whole layer fades to black by 2s (0.5s). */
+.apollo-intro {
+  position: absolute;
+  inset: 0;
+  z-index: 6;
+  display: grid;
+  place-items: center;
+  background: #000;
+  animation: apollo-intro 2s ease both;
+  pointer-events: none;
+}
+@keyframes apollo-intro {
+  0%, 75% { opacity: 1; }
+  100% { opacity: 0; visibility: hidden; }
+}
+.apollo-mark {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.9rem;
+  color: oklch(96% 0.005 260);
+  animation: apollo-mark 2s ease both;
+}
+@keyframes apollo-mark {
+  0% { opacity: 0; transform: translateY(6px); filter: blur(8px); }
+  30% { opacity: 1; transform: none; filter: blur(0); }
+  75% { opacity: 1; }
+  100% { opacity: 0; transform: translateY(-4px); filter: blur(6px); }
+}
+.apollo-orbit { width: 4.5rem; height: 4.5rem; color: var(--color-primary); }
+.apollo-word {
+  font-family: var(--font-display);
+  font-weight: 650;
+  font-size: clamp(1.35rem, 5vw, 2.1rem);
+  letter-spacing: 0.08em;
+  line-height: 1;
+}
+.apollo-inc { color: var(--color-primary); font-size: 0.62em; letter-spacing: 0.04em; }
+.apollo-sub {
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.42em;
+  text-transform: uppercase;
+  color: oklch(96% 0 0 / 45%);
+}
+/* Pitch lines assemble (stroke-draw) once Act 2 starts at 2s. */
+.cine-pitch path,
+.cine-pitch circle {
+  stroke-dasharray: 1400;
+  stroke-dashoffset: 1400;
+  animation: cine-assemble 1.7s cubic-bezier(0.65, 0, 0.2, 1) 2.15s both;
+}
+.cine-pitch :nth-child(2) { animation-delay: 2.3s; }
+.cine-pitch :nth-child(3) { animation-delay: 2.45s; }
+.cine-pitch :nth-child(4) { animation-delay: 2.6s; }
+.cine-pitch :nth-child(5) { animation-delay: 2.75s; }
+.cine-pitch :nth-child(6) { animation-delay: 2.9s; }
+.cine-pitch :nth-child(7) { animation-delay: 3.05s; }
+.cine-pitch :nth-child(8) { animation-delay: 3.2s; }
+.cine-pitch :nth-child(9) { animation-delay: 3.35s; }
+.cine-pitch :nth-child(10) { animation-delay: 3.5s; }
+.cine-pitch :nth-child(11) { animation-delay: 3.65s; }
+.cine-pitch :nth-child(12) { animation-delay: 3.8s; }
+@keyframes cine-assemble {
+  to { stroke-dashoffset: 0; }
+}
+/* Corner brackets + edge runners: geometry assembling around the logo. */
+.cine-corner {
+  position: absolute;
+  width: 1.8rem;
+  height: 1.8rem;
+  opacity: 0;
+  animation: cine-corner 1s cubic-bezier(0.22, 1, 0.36, 1) 2.25s both;
+}
+.cine-corner.tl { top: 5%; left: 5%; border-top: 1px solid var(--color-primary); border-left: 1px solid var(--color-primary); }
+.cine-corner.tr { top: 5%; right: 5%; border-top: 1px solid var(--color-primary); border-right: 1px solid var(--color-primary); }
+.cine-corner.bl { bottom: 5%; left: 5%; border-bottom: 1px solid var(--color-primary); border-left: 1px solid var(--color-primary); }
+.cine-corner.br { bottom: 5%; right: 5%; border-bottom: 1px solid var(--color-primary); border-right: 1px solid var(--color-primary); }
+@keyframes cine-corner {
+  from { opacity: 0; transform: scale(1.35); }
+  to { opacity: 0.85; transform: scale(1); }
+}
+.cine-runner {
+  position: absolute;
+  background: linear-gradient(90deg, transparent, var(--color-primary), transparent);
+  box-shadow: 0 0 12px color-mix(in oklab, var(--color-primary) 60%, transparent);
+  opacity: 0;
+  animation: cine-runner 1.5s cubic-bezier(0.65, 0, 0.2, 1) 2.35s both;
+}
+.cine-runner.run-top { top: 5%; left: 5%; right: 5%; height: 1px; transform-origin: left; }
+.cine-runner.run-bottom { bottom: 5%; left: 5%; right: 5%; height: 1px; transform-origin: right; }
+.cine-runner.run-left { left: 5%; top: 5%; bottom: 5%; width: 1px; transform-origin: top; background: linear-gradient(180deg, transparent, var(--color-primary), transparent); }
+.cine-runner.run-right { right: 5%; top: 5%; bottom: 5%; width: 1px; transform-origin: bottom; background: linear-gradient(180deg, transparent, var(--color-accent), transparent); }
+.cine-runner.run-right, .cine-runner.run-left { animation-name: cine-runner-v; }
+@keyframes cine-runner {
+  0% { opacity: 0; transform: scaleX(0); }
+  15% { opacity: 1; }
+  80% { opacity: 1; }
+  100% { opacity: 0; transform: scaleX(1); }
+}
+@keyframes cine-runner-v {
+  0% { opacity: 0; transform: scaleY(0); }
+  15% { opacity: 1; }
+  80% { opacity: 1; }
+  100% { opacity: 0; transform: scaleY(1); }
+}
 @keyframes lemon-pulse {
   0%, 100% {
     opacity: 0.86;
@@ -240,7 +378,7 @@
   background: radial-gradient(closest-side, color-mix(in oklab, var(--color-primary) 28%, transparent), transparent 72%);
   filter: blur(8px);
   opacity: 0;
-  animation: cine-glow 3.4s ease both;
+  animation: cine-glow 3.4s ease 2s both;
 }
 .cine-line {
   position: absolute;
@@ -251,7 +389,7 @@
   background: linear-gradient(90deg, transparent, var(--color-primary), transparent);
   box-shadow: 0 0 18px var(--color-primary);
   transform: scaleX(0);
-  animation: cine-line 3.4s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: cine-line 3.4s cubic-bezier(0.22, 1, 0.36, 1) 2s both;
 }
 @keyframes splash-vantage {
   0%, 46% { transform: translateY(0) scale(1); }
@@ -266,7 +404,7 @@
   text-transform: uppercase;
   color: var(--color-primary);
   opacity: 0;
-  animation: cine-kicker 3.4s ease both;
+  animation: cine-kicker 3.4s ease 2s both;
 }
 .cine-pitch {
   position: absolute;
@@ -275,7 +413,7 @@
   height: 88%;
   color: var(--color-primary);
   opacity: 0;
-  animation: cine-pitch 3.4s ease both;
+  animation: cine-pitch 3.4s ease 2s both;
 }
 .cine-mark {
   position: relative;
@@ -295,7 +433,7 @@
   border-right-color: color-mix(in oklab, var(--color-accent) 45%, transparent);
   opacity: 0;
   animation:
-    cine-ring 3.4s ease both,
+    cine-ring 3.4s ease 2s both,
     cine-spin 5.5s linear infinite;
 }
 .cine-streak {
@@ -306,9 +444,9 @@
   opacity: 0;
   animation: cine-streak 2.4s cubic-bezier(0.3, 0, 0.2, 1) infinite;
 }
-.cine-streak.s1 { top: 32%; left: -40%; animation-delay: 0.4s; }
-.cine-streak.s2 { top: 50%; left: -40%; animation-delay: 1.15s; width: 46%; }
-.cine-streak.s3 { top: 68%; left: -40%; animation-delay: 1.8s; }
+.cine-streak.s1 { top: 32%; left: -40%; animation-delay: 2.4s; }
+.cine-streak.s2 { top: 50%; left: -40%; animation-delay: 3.15s; width: 46%; }
+.cine-streak.s3 { top: 68%; left: -40%; animation-delay: 3.8s; }
 .cine-sub {
   position: absolute;
   bottom: 8.4%;
@@ -319,7 +457,7 @@
   color: oklch(98% 0 0 / 45%);
   opacity: 0;
   animation: cine-kicker 3.4s ease both;
-  animation-delay: 0.12s;
+  animation-delay: 2.12s;
 }
 .cine-track {
   position: absolute;
@@ -336,7 +474,7 @@
   height: 100%;
   background: linear-gradient(90deg, var(--color-accent), var(--color-primary));
   transform-origin: left;
-  animation: cine-fill 3.4s linear both;
+  animation: cine-fill 3.4s linear 2s both;
 }
 
 @keyframes cine-pitch {
@@ -1314,9 +1452,15 @@
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .story-scroll { scroll-behavior: auto; scroll-snap-type: none; }
-  .marquee, .live-dot, .reveal, .edge-bar > span, .brand-lockup-img, .cine-glow, .cine-line, .cine-mark, .cine-kicker, .load-ring, .load-core, .page-in-forward, .page-in-back, .chat-screen, .hero-in, .float, .float-delayed, .shimmer, .status-dot, .cine-pitch, .cine-ring, .cine-streak, .cine-fill, .landing-particles span, .board-enter {
+  .marquee, .live-dot, .reveal, .edge-bar > span, .brand-lockup-img, .cine-glow, .cine-line, .cine-mark, .cine-kicker, .load-ring, .load-core, .page-in-forward, .page-in-back, .chat-screen, .hero-in, .float, .float-delayed, .shimmer, .status-dot, .cine-pitch, .cine-ring, .cine-streak, .cine-fill, .landing-particles span, .board-enter, .splash-odd-act, .splash-poster--reduced, .apollo-intro, .apollo-mark, .cine-runner, .cine-corner, .cine-pitch path, .cine-pitch circle {
     animation: none !important;
   }
+  .apollo-intro { display: none; }
+  .splash-odd-act { opacity: 1; }
+  .splash-poster--reduced { opacity: 0.92; }
+  .cine-runner { opacity: 0; }
+  .cine-corner { opacity: 0.85; }
+  .cine-pitch path, .cine-pitch circle { stroke-dashoffset: 0; }
   .cine-pitch { opacity: 0.12; }
   .cine-ring { opacity: 0.5; }
   .cine-fill { transform: none; }
