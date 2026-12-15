@@ -1,76 +1,69 @@
+import { useId } from "react";
 import { Link } from "@tanstack/react-router";
 import { cn } from "@/lib/cn";
 
+/**
+ * ODD-Vantage brand lockup: chrome "odd" over a lime neon script "Vantage",
+ * drawn as inline SVG so it renders identically on every host (Vercel,
+ * GitHub Pages, dev) without depending on bitmap assets.
+ */
 export function BrandLockup({ className }: { className?: string }) {
+  const uid = useId().replace(/[^a-zA-Z0-9_-]/g, "");
+  const chrome = `odd-chrome-${uid}`;
+  const clip = `odd-clip-${uid}`;
+  const glow = `vantage-glow-${uid}`;
+  const neon = `vantage-neon-${uid}`;
   return (
     <span className={cn("brand-lockup liquid-brand", className)}>
-      <svg
-        className="odd-mark"
-        viewBox="0 0 240 100"
-        preserveAspectRatio="xMidYMid meet"
-        aria-hidden="true"
-      >
+      <svg className="odd-mark" viewBox="0 0 240 100" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
         <defs>
-          <linearGradient id="odd-chrome" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stopColor="#e8e8ea" />
-            <stop offset="25%" stopColor="#a8a8ac" />
-            <stop offset="50%" stopColor="#e8e8ea" />
-            <stop offset="75%" stopColor="#8a8a90" />
-            <stop offset="100%" stopColor="#5a5a60" />
+          <linearGradient id={chrome} x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stopColor="#f2f2f4" />
+            <stop offset="22%" stopColor="#b9b9be" />
+            <stop offset="45%" stopColor="#ececef" />
+            <stop offset="68%" stopColor="#8f8f96" />
+            <stop offset="85%" stopColor="#d6d6da" />
+            <stop offset="100%" stopColor="#5f5f66" />
           </linearGradient>
+          <clipPath id={clip}>
+            <text x="120" y="52" fontFamily="Archivo, 'Inter Tight', sans-serif" fontSize="58" fontWeight="900" textAnchor="middle" dominantBaseline="middle" letterSpacing="-0.04em">
+              o d d
+            </text>
+          </clipPath>
         </defs>
         {/* "odd" wordmark in silver/chrome */}
-        <text
-          x="50%"
-          y="52%"
-          fontFamily="Archivo, 'Inter Tight', sans-serif"
-          fontSize="54"
-          fontWeight="900"
-          fill="url(#odd-chrome)"
-          textAnchor="middle"
-          dominantBaseline="middle"
-          letterSpacing="-0.03em"
-        >
+        <text x="120" y="52" fontFamily="Archivo, 'Inter Tight', sans-serif" fontSize="58" fontWeight="900" fill={`url(#${chrome})`} textAnchor="middle" dominantBaseline="middle" letterSpacing="-0.04em">
           o d d
         </text>
-        {/* Diagonal slash details across the letters (matching the uploaded logo) */}
-        <g stroke="rgba(255,255,255,0.35)" strokeWidth="1.2" strokeLinecap="round">
-          <line x1="38%" y1="58%" x2="52%" y2="42%" />
-          <line x1="54%" y1="48%" x2="68%" y2="34%" />
-          <line x1="62%" y1="52%" x2="76%" y2="38%" />
+        {/* Diagonal sheen cuts inside each letter, matching the uploaded mark */}
+        <g clipPath={`url(#${clip})`}>
+          <rect x="0" y="0" width="240" height="100" fill="#111114" opacity="0.55" transform="translate(6,0)" />
+          <rect x="0" y="0" width="240" height="100" fill={`url(#${chrome})`} transform="translate(-4,-2)" />
+          <g stroke="rgba(255,255,255,0.5)" strokeWidth="1.4" strokeLinecap="round">
+            <line x1="70" y1="70" x2="98" y2="30" />
+            <line x1="104" y1="70" x2="132" y2="30" />
+            <line x1="138" y1="70" x2="166" y2="30" />
+          </g>
         </g>
       </svg>
-      <svg
-        className="vantage-script"
-        viewBox="0 0 360 110"
-        preserveAspectRatio="xMidYMid meet"
-        aria-hidden="true"
-      >
+      <svg className="vantage-script" viewBox="0 0 360 110" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
         <defs>
-          <filter id="vantage-glow" x="-50%" y="-50%" width="200%" height="200%">
-            <feGaussianBlur stdDeviation="4" result="blur" />
+          <filter id={glow} x="-50%" y="-50%" width="200%" height="200%">
+            <feGaussianBlur stdDeviation="5" result="blur" />
             <feMerge>
+              <feMergeNode in="blur" />
               <feMergeNode in="blur" />
               <feMergeNode in="SourceGraphic" />
             </feMerge>
           </filter>
-          <linearGradient id="vantage-neon" x1="0" y1="0" x2="1" y2="0">
-            <stop offset="0%" stopColor="#ccff00" />
-            <stop offset="50%" stopColor="#b4f551" />
-            <stop offset="100%" stopColor="#ccff00" />
+          <linearGradient id={neon} x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%" stopColor="#d4ff2b" />
+            <stop offset="45%" stopColor="#b4f551" />
+            <stop offset="100%" stopColor="#c8ff00" />
           </linearGradient>
         </defs>
         {/* "Vantage" wordmark in lime green neon script */}
-        <text
-          x="50%"
-          y="58%"
-          fontFamily="Kaushan Script, cursive"
-          fontSize="52"
-          fill="url(#vantage-neon)"
-          textAnchor="middle"
-          dominantBaseline="middle"
-          filter="url(#vantage-glow)"
-        >
+        <text x="180" y="62" fontFamily="Kaushan Script, cursive" fontSize="58" fill={`url(#${neon})`} textAnchor="middle" dominantBaseline="middle" filter={`url(#${glow})`}>
           Vantage
         </text>
       </svg>
