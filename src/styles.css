@@ -1551,3 +1551,15 @@
 @media (prefers-reduced-motion: reduce) {
   .amp-dock, .amp-nav, .amp-thumb, .amp-ai, .amp-tab, .amp-vantage { transition: none; }
 }
+
+/* --- Match intelligence detail sheet --- */
+.intel-backdrop {
+  animation: odd-fade 0.25s ease both;
+}
+.intel-panel {
+  animation: intel-in 0.38s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+@keyframes intel-in {
+  from { opacity: 0; transform: translateY(28px) scale(0.98); }
+  to { opacity: 1; transform: none; }
+}
