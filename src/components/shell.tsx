@@ -47,8 +47,8 @@ export function Shell({
       <div className="field-grid pointer-events-none fixed inset-0 opacity-40" />
       <div className={cn("relative z-10 mx-auto min-h-screen pb-28", wide ? "max-w-5xl" : "max-w-3xl")}>
         <header className="glass-nav sticky top-0 z-20 px-[0.7rem] py-[0.55rem]">
-          <div className="grid grid-cols-[auto_1fr_auto] items-center gap-2">
-            <div className="flex min-w-0 items-center gap-1">
+          <div className="grid grid-cols-[1fr_auto_1fr] items-center gap-2">
+            <div className="flex min-w-0 items-center gap-1 justify-self-start">
               {back && (
                 <Link
                   to={back.to}
@@ -58,9 +58,8 @@ export function Shell({
                   <ChevronLeft className="size-4" />
                 </Link>
               )}
-              <HeaderWordmark to="/home" />
             </div>
-            <div aria-hidden="true" />
+            <HeaderWordmark to="/home" className="justify-self-center" />
             <div className="flex shrink-0 items-center justify-end gap-1.5">
               {action}
               <Link
@@ -88,7 +87,7 @@ export function Shell({
               </Link>
             </div>
           </div>
-          <div className="mt-1 min-w-0">
+          <div className="mt-1 min-w-0 text-center">
             {subtitle && (
               <p className="font-mono text-[0.55rem] uppercase tracking-widest text-primary">{subtitle}</p>
             )}

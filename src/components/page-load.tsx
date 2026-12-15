@@ -2,7 +2,9 @@ import { useRouterState } from "@tanstack/react-router";
 import { useLayoutEffect, useState } from "react";
 import { BrandLockup } from "@/components/logo";
 
-/** Minimal splash-matched load sheet on every route except the opening splash. */
+/** Minimal splash-matched load sheet on route changes — never on the
+ *  opening splash (/) or the landing page, where it would immediately
+ *  replay after the splash gate. */
 export function PageLoad() {
   const pathname = useRouterState({ select: (s) => s.location.pathname });
   const [on, setOn] = useState(false);
@@ -10,7 +12,7 @@ export function PageLoad() {
   const [gone, setGone] = useState(true);
 
   useLayoutEffect(() => {
-    if (pathname === "/") {
+    if (pathname === "/" || pathname === "/landing") {
       setOn(false);
       setGone(true);
       return;
@@ -58,7 +60,7 @@ export function PageLoad() {
       <span className="load-core">
         <span className="load-mark">
           <span className="load-ring" aria-hidden />
-          <BrandLockup className="w-[6.5rem]" />
+          <BrandLockup className="w-[7.8rem]" />
         </span>
         <span className="load-track" aria-hidden>
           <span className="load-fill" />

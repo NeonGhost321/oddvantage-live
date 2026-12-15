@@ -208,6 +208,7 @@ export function GlassDock() {
                 }}
                 type="button"
                 className={cn("amp-tab", active && "is-active")}
+                aria-label={item.label}
                 aria-current={active ? "page" : undefined}
                 onClick={() => {
                   if (suppressClick.current) {
@@ -218,13 +219,12 @@ export function GlassDock() {
                 }}
               >
                 <Icon />
-                <span>{item.label}</span>
               </button>
             );
           })}
           <span className="amp-vantage" aria-hidden="true">
-            <img src={asset("odd-only.png")} alt="" />
-            Vantage
+            <img src={asset("odd-only.png")} alt="" className="amp-odd-img" />
+            <img src={asset("vantage-only.png")} alt="" className="amp-vantage-img" />
           </span>
         </nav>
         <button
