@@ -1,19 +1,18 @@
 import { asset } from "@/lib/asset";
 
 /**
- * Cinematic splash, two acts:
- *  1. ApolloT3ch.inc — soft fade-in, held 2.5s, then fades to black (0.5s).
- *  2. ODDVantage (from 3s) — the logo (35% smaller than the previous
- *     full-bleed poster) slowly fades in while the pitch lines, corner
- *     brackets and edge runners assemble/run around the screen, followed
- *     by the original cine flow (glow, horizon line, streaks, ring,
- *     kicker, progress fill).
- *
- * Purely presentational: the Apollo act is a full-bleed black layer whose
- * own keyframes fade its mark in/out, so by 3s the screen is black and the
- * ODDVantage act fades up from that black. Parents own the timers/skip.
+ * Cinematic splash in three phases (9.2s):
+ *  1. ApolloT3ch.inc — soft fade-in, held to 3.2s, then fades out to a
+ *     complete black frame (explicit blackout layer, 3.2–4.1s).
+ *  2. ODDVantage (from 4.1s) — fades up from black: reduced logo, pitch
+ *     lines assembling, corner brackets, edge runners, original cine flow.
+ *  3. Reverse playback (from 8.0s, `.is-reversing` on the container):
+ *     every entrance animation runs backwards — fill drains, pitch lines
+ *     undraw in reverse order, runners retract, logo blurs to black —
+ *     then the gate unmounts and the landing/home page takes over.
+ * Parents own the timers/skip; tap jumps straight to the reverse end.
  */
-export const SPLASH_DURATION_MS = 6600;
+export const SPLASH_DURATION_MS = 9200;
 export const SPLASH_REDUCED_MS = 800;
 
 const PITCH_PATHS = [
@@ -73,7 +72,10 @@ export function SplashScreen() {
         </span>
       </span>
 
-      {/* ---- Act 1: ApolloT3ch.inc intro (fades to black by 3s) ---- */}
+      {/* Complete-black beat between the acts */}
+      <span className="splash-blackout" aria-hidden="true" />
+
+      {/* ---- Act 1: ApolloT3ch.inc intro (fades to black by 3.7s) ---- */}
       <span className="apollo-intro" aria-hidden="true">
         <span className="apollo-mark">
           <svg viewBox="0 0 64 64" className="apollo-orbit" aria-hidden="true">
