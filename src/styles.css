@@ -1735,16 +1735,10 @@
   pointer-events: none;
   transition: opacity 0.3s;
 }
-.amp-vantage .amp-odd-img {
-  height: 0.72rem;
-  width: auto;
-  display: block;
-  flex: none;
-}
 .amp-vantage .amp-vantage-img {
-  height: 1.05rem;
-  width: auto;
-  max-width: 4.4rem;
+  width: 5.6rem;
+  height: auto;
+  max-height: 1.6rem;
   display: block;
   flex: none;
 }

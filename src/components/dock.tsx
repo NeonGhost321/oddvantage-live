@@ -223,7 +223,6 @@ export function GlassDock() {
             );
           })}
           <span className="amp-vantage" aria-hidden="true">
-            <img src={asset("odd-only.png")} alt="" className="amp-odd-img" />
             <img src={asset("vantage-only.png")} alt="" className="amp-vantage-img" />
           </span>
         </nav>
