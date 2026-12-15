@@ -1,7 +1,7 @@
 import { Link, useRouterState } from "@tanstack/react-router";
 import { ChevronLeft, LayoutGrid, Zap, Crown, Bell, User } from "lucide-react";
-import { Wordmark } from "@/components/logo";
-import { type ReactNode } from "react";
+import { HeaderWordmark } from "@/components/logo";
+import { useEffect, useState, type ReactNode } from "react";
 import { cn } from "@/lib/cn";
 import { useUI } from "@/lib/ui-store";
 
@@ -23,15 +23,32 @@ export function Shell({
   const xp = useUI((s) => s.xp);
   const vip = useUI((s) => s.vip);
   const unseen = useUI((s) => s.seen.length);
+  const [scrolled, setScrolled] = useState(false);
+
+  // One scroll state drives the whole simultaneous morph: Vantage script
+  // shrinks into the odd (which grows 20%), the floating menu/profile
+  // buttons lose their circular outline, and the dock shrinks (its own
+  // listener) revealing the odd + Vantage lockup.
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 40);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
   return (
-    <div className="relative min-h-screen bg-background text-foreground">
+    <div
+      className={cn(
+        "relative min-h-screen bg-background text-foreground",
+        scrolled && "is-scrolled",
+      )}
+    >
       <div className="aurora pointer-events-none fixed inset-0 opacity-60" />
       <div className="field-grid pointer-events-none fixed inset-0 opacity-40" />
       <div className={cn("relative z-10 mx-auto min-h-screen pb-28", wide ? "max-w-5xl" : "max-w-3xl")}>
         <header className="glass-nav sticky top-0 z-20 px-[0.7rem] py-[0.55rem]">
-          <div className="grid grid-cols-[1fr_auto_1fr] items-center gap-2">
-            <div className="flex min-w-0 items-center">
+          <div className="grid grid-cols-[auto_1fr_auto] items-center gap-2">
+            <div className="flex min-w-0 items-center gap-1">
               {back && (
                 <Link
                   to={back.to}
@@ -41,17 +58,11 @@ export function Shell({
                   <ChevronLeft className="size-4" />
                 </Link>
               )}
+              <HeaderWordmark to="/home" />
             </div>
-            <Wordmark to="/home" />
+            <div aria-hidden="true" />
             <div className="flex shrink-0 items-center justify-end gap-1.5">
               {action}
-              <Link
-                to="/more"
-                aria-label="All pages"
-                className="press grid size-9 place-items-center rounded-full border border-border/60 text-muted-foreground hover-lift bg-surface-2/40 hover:bg-surface-2/60"
-              >
-                <LayoutGrid className="size-4" />
-              </Link>
               <Link
                 to="/alerts"
                 aria-label="Alerts"
@@ -75,13 +86,6 @@ export function Shell({
               >
                 <Crown className={cn("size-4", vip && "animate-pulse-slow")} />
               </Link>
-              <Link
-                to="/profile"
-                aria-label="Profile"
-                className="press grid size-9 place-items-center rounded-full border border-border/60 text-muted-foreground hover-lift bg-surface-2/40 hover:bg-surface-2/60"
-              >
-                <User className="size-4" />
-              </Link>
             </div>
           </div>
           <div className="mt-1 min-w-0">
@@ -91,6 +95,26 @@ export function Shell({
             <h1 className="truncate font-display text-[0.9rem] font-semibold leading-tight">{title}</h1>
           </div>
         </header>
+
+        {/* Floating menu (left) + profile (right), just below the header.
+            Icon-only, icons 25% smaller than the old header buttons
+            (size-3 vs size-4); the circular outline softly fades out on
+            scroll, simultaneously with the logo morph above. */}
+        <Link
+          to="/more"
+          aria-label="Menu — all pages"
+          className="float-btn float-btn-left press"
+        >
+          <LayoutGrid className="size-3" />
+        </Link>
+        <Link
+          to="/profile"
+          aria-label="Profile"
+          className="float-btn float-btn-right press"
+        >
+          <User className="size-3" />
+        </Link>
+
         <main className="px-5 py-6">{children}</main>
       </div>
     </div>

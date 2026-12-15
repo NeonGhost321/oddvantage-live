@@ -222,6 +222,77 @@
   from { opacity: 0; transform: translate(-50%, -50%) scale(0.985); filter: blur(6px); }
   to { opacity: 0.92; transform: translate(-50%, -50%) scale(1); filter: blur(0); }
 }
+/* Header-corner logo: 45% larger than the old centred mark, layered so
+   the Vantage script can shrink into the odd on scroll (odd grows 20%). */
+.header-logo {
+  position: relative;
+  display: block;
+  width: 4.31rem;
+  height: 2.59rem;
+  transition: height 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.header-logo-odd {
+  position: absolute;
+  top: 0.18rem;
+  left: 0;
+  width: 100%;
+  height: auto;
+  transform-origin: left center;
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+  filter:
+    drop-shadow(0 1px 0 oklch(100% 0 0 / 35%))
+    drop-shadow(0 8px 12px oklch(0% 0 0 / 45%));
+}
+.header-logo-vantage {
+  position: absolute;
+  left: 4%;
+  bottom: 0;
+  width: 92%;
+  height: auto;
+  transform-origin: 50% 0%;
+  transition:
+    transform 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.4s ease;
+  filter: drop-shadow(0 0 6px oklch(88% 0.21 128 / 45%));
+}
+.is-scrolled .header-logo { height: 1.32rem; }
+.is-scrolled .header-logo-odd { transform: scale(1.2); }
+.is-scrolled .header-logo-vantage {
+  transform: translateY(-32%) scale(0.18);
+  opacity: 0;
+}
+/* Floating menu/profile buttons just below the header: icon-only circles
+   whose outline softly fades away on scroll. */
+.float-btn {
+  position: fixed;
+  top: 6.1rem;
+  z-index: 30;
+  display: grid;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 999px;
+  color: var(--color-muted-foreground);
+  border: 1px solid oklch(100% 0 0 / 18%);
+  background: color-mix(in oklab, var(--color-surface-2) 55%, transparent);
+  -webkit-backdrop-filter: blur(18px) saturate(160%);
+  backdrop-filter: blur(18px) saturate(160%);
+  box-shadow: 0 10px 24px -14px oklch(0% 0 0 / 70%);
+  transition:
+    top 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.55s ease,
+    background-color 0.55s ease,
+    box-shadow 0.55s ease,
+    color 0.4s ease;
+}
+.float-btn-left { left: 0.8rem; }
+.float-btn-right { right: 0.8rem; }
+.is-scrolled .float-btn {
+  top: 5rem;
+  border-color: transparent;
+  background: color-mix(in oklab, var(--color-surface-2) 20%, transparent);
+  box-shadow: none;
+}
 /* Act-2 wrapper: stays invisible through the Apollo act + black beat
    (0–2s of the 5.6s sequence), then fades up from black. */
 .splash-odd-act {
@@ -1536,16 +1607,16 @@
   bottom: calc(22px + env(safe-area-inset-bottom));
   transform: translateX(-50%);
   display: flex;
-  gap: 10px;
+  gap: 8px;
   align-items: center;
   z-index: 50;
-  width: calc(63% + 64px);
-  max-width: 450px;
-  min-width: 330px;
+  width: calc(50.4% + 51.2px);
+  max-width: 360px;
+  min-width: 264px;
   justify-content: center;
   transition: width 0.5s var(--amp-spring);
 }
-.amp-dock.is-shrunk { width: 150px; min-width: 0; }
+.amp-dock.is-shrunk { width: 120px; min-width: 0; }
 
 .amp-glass {
   position: relative;
@@ -1583,20 +1654,20 @@
 .amp-nav {
   position: relative;
   flex: 1;
-  height: 64px;
-  padding: 5px;
+  height: 51px;
+  padding: 4px;
   display: flex;
   touch-action: none;
   user-select: none;
   -webkit-user-select: none;
   transition: height 0.5s var(--amp-spring), transform 0.35s var(--amp-spring);
 }
-.amp-dock.is-shrunk .amp-nav { height: 42px; }
+.amp-dock.is-shrunk .amp-nav { height: 34px; }
 .amp-nav.is-holding { transform: scale(1.06); }
 
 .amp-thumb {
   position: absolute;
-  top: 5px;
+  top: 4px;
   bottom: 5px;
   left: 0;
   width: 0;
@@ -1624,15 +1695,15 @@
   align-items: center;
   justify-content: center;
   gap: 2px;
-  font-size: 0.62rem;
+  font-size: 0.5rem;
   font-weight: 600;
   line-height: 1.1;
   cursor: pointer;
   transition: color 0.25s, opacity 0.25s;
 }
 .amp-tab svg {
-  width: 22px;
-  height: 22px;
+  width: 18px;
+  height: 18px;
   fill: none;
   stroke: currentColor;
   stroke-width: 1.8;
@@ -1648,20 +1719,28 @@
   display: flex;
   align-items: center;
   justify-content: center;
+  gap: 0.4rem;
   font-family: var(--font-signature);
   font-style: italic;
   font-weight: 600;
+  font-size: 0.95rem;
+  line-height: 1;
   letter-spacing: 0.5px;
   color: var(--color-foreground);
   opacity: 0;
   pointer-events: none;
   transition: opacity 0.3s;
 }
+.amp-vantage img {
+  height: 0.8rem;
+  width: auto;
+  display: block;
+}
 .amp-dock.is-shrunk .amp-vantage { opacity: 1; }
 
 .amp-ai {
-  width: 64px;
-  height: 64px;
+  width: 51px;
+  height: 51px;
   border: 0;
   color: var(--color-foreground);
   display: grid;

@@ -19,6 +19,7 @@ import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import type { PointerEvent as ReactPointerEvent } from "react";
 import { Assistant } from "@/components/assistant";
 import { cn } from "@/lib/cn";
+import { asset } from "@/lib/asset";
 
 function FeedIcon() {
   return (
@@ -222,6 +223,7 @@ export function GlassDock() {
             );
           })}
           <span className="amp-vantage" aria-hidden="true">
+            <img src={asset("odd-only.png")} alt="" />
             Vantage
           </span>
         </nav>
