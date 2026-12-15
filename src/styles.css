@@ -184,30 +184,19 @@
   display: block;
   aspect-ratio: 1.22 / 1;
 }
-.odd-glass {
-  display: block;
+.odd-mark {
   width: 100%;
-  height: 64%;
-  -webkit-mask-size: contain;
-  mask-size: contain;
-  -webkit-mask-repeat: no-repeat;
-  mask-repeat: no-repeat;
-  -webkit-mask-position: center top;
-  mask-position: center top;
-  background:
-    linear-gradient(168deg, oklch(100% 0 0 / 86%) 0%, oklch(100% 0 0 / 22%) 46%, oklch(100% 0 0 / 50%) 100%);
-  -webkit-backdrop-filter: blur(16px) saturate(180%);
-  backdrop-filter: blur(16px) saturate(180%);
+  height: 60%;
   filter:
     drop-shadow(0 1px 0 oklch(100% 0 0 / 75%))
     drop-shadow(0 12px 16px oklch(0% 0 0 / 38%));
 }
-.vantage-pulse {
+.vantage-script {
+  width: 96%;
+  height: 44%;
   position: absolute;
-  left: 4%;
+  left: 2%;
   bottom: 0;
-  width: 92%;
-  height: auto;
   animation: lemon-pulse 2.8s ease-in-out infinite;
 }
 @keyframes lemon-pulse {
@@ -259,7 +248,7 @@
   transform: scaleX(0);
   animation: cine-line 3.4s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
-.cine-mark .vantage-pulse {
+.cine-mark .vantage-script {
   z-index: 2;
   transform-origin: 50% 0%;
   animation:
@@ -1327,7 +1316,7 @@
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .story-scroll { scroll-behavior: auto; scroll-snap-type: none; }
-  .marquee, .live-dot, .reveal, .edge-bar > span, .vantage-pulse, .cine-glow, .cine-line, .cine-mark, .cine-kicker, .load-ring, .load-core, .page-in-forward, .page-in-back, .chat-screen, .hero-in, .float, .float-delayed, .shimmer, .status-dot, .cine-pitch, .cine-ring, .cine-streak, .cine-fill, .landing-particles span, .board-enter {
+  .marquee, .live-dot, .reveal, .edge-bar > span, .vantage-script, .cine-glow, .cine-line, .cine-mark, .cine-kicker, .load-ring, .load-core, .page-in-forward, .page-in-back, .chat-screen, .hero-in, .float, .float-delayed, .shimmer, .status-dot, .cine-pitch, .cine-ring, .cine-streak, .cine-fill, .landing-particles span, .board-enter {
     animation: none !important;
   }
   .cine-pitch { opacity: 0.12; }

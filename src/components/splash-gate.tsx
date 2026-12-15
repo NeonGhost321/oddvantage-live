@@ -44,6 +44,11 @@ export function SplashGate() {
           <rect x="12" y="70" width="44" height="120" />
           <rect x="344" y="70" width="44" height="120" />
           <path d="M56 98a58 58 0 0 1 0 64M344 98a58 58 0 0 0 0 64" />
+          {/* Corner pitch markers matching the uploaded logo outlines */}
+          <path d="M12,12 L24,12 L12,24 Z" />
+          <path d="M388,12 L376,12 L388,24 Z" />
+          <path d="M12,248 L24,248 L12,236 Z" />
+          <path d="M388,248 L376,248 L388,236 Z" />
         </g>
       </svg>
       <span className="cine-glow" aria-hidden />
