@@ -1,121 +1,239 @@
-import { Link, useRouterState } from "@tanstack/react-router";
-import { House, LineChart, Newspaper } from "lucide-react";
-import { useEffect, useRef, useState } from "react";
+/**
+ * Oddvantage Navbar v2 — Apple Music style.
+ *
+ * Based on the uploaded standalone HTML prototype, adapted to the app:
+ *  - glass pill with icons above labels (Feed / Home / Research Gate)
+ *  - sliding glass selection capsule with spring motion
+ *  - separate round AI button beside the bar (hides when shrunk)
+ *  - shrink on scroll down, expand on scroll up
+ *  - swipe left/up = next page, right/down = previous page
+ *  - hold the shrunk pill for 2 seconds to open the chatbot
+ *  - refraction filter on Chromium, blur fallback elsewhere
+ *
+ * Real routes (/feed, /home, /research) and the app's Assistant power the
+ * behaviour so it is fully functional, not a static mock.
+ */
+
+import { useNavigate, useRouterState } from "@tanstack/react-router";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import type { PointerEvent as ReactPointerEvent } from "react";
 import { Assistant } from "@/components/assistant";
-import { FIXTURES } from "@/lib/board";
 import { cn } from "@/lib/cn";
 
-const LIVE_COUNT = FIXTURES.filter((fixture) => fixture.status === "live").length;
+function FeedIcon() {
+  return (
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M4 11a9 9 0 0 1 9 9" />
+      <path d="M4 5a15 15 0 0 1 15 15" />
+      <circle cx="5" cy="19" r="1.2" />
+    </svg>
+  );
+}
+
+function HomeIcon() {
+  return (
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M3 11l9-8 9 8" />
+      <path d="M5 10v10h14V10" />
+    </svg>
+  );
+}
+
+function ResearchIcon() {
+  return (
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <circle cx="11" cy="11" r="6" />
+      <path d="M20 20l-4.5-4.5" />
+    </svg>
+  );
+}
+
+function SparkleIcon() {
+  return (
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z" />
+      <path d="M19 16l.7 2 2 .7-2 .7-.7 2-.7-2-2-.7 2-.7z" />
+    </svg>
+  );
+}
 
 const ITEMS = [
-  { to: "/feed", label: "Feed", icon: Newspaper, badge: LIVE_COUNT },
-  { to: "/home", label: "Home", icon: House, badge: 0 },
-  { to: "/research", label: "Research Gate", icon: LineChart, badge: 0 },
+  { to: "/feed", label: "Feed", icon: FeedIcon },
+  { to: "/home", label: "Home", icon: HomeIcon },
+  { to: "/research", label: "Research Gate", icon: ResearchIcon },
 ] as const;
 
 const HIDDEN = ["/", "/landing", "/disclaimer", "/auth"];
 
 export function GlassDock() {
   const path = useRouterState({ select: (s) => s.location.pathname });
-  const [compact, setCompact] = useState(false);
+  const navigate = useNavigate();
+
+  const [shrunk, setShrunk] = useState(false);
   const [holding, setHolding] = useState(false);
   const [chat, setChat] = useState(false);
-  const hold = useRef<number | null>(null);
-  const glide = useRef(0);
+  const [refract, setRefract] = useState(false);
+
+  const tabRefs = useRef<(HTMLButtonElement | null)[]>([]);
+  const thumbRef = useRef<HTMLSpanElement>(null);
+  const holdTimer = useRef<number | null>(null);
+  const pointer = useRef<{ x: number; y: number } | null>(null);
+  const held = useRef(false);
+  const suppressClick = useRef(false);
+
+  const activeIndex = Math.max(
+    0,
+    ITEMS.findIndex((item) => path === item.to || path.startsWith(`${item.to}/`)),
+  );
+
+  // Refraction only where backdrop-filter: url() is supported (Chromium/Edge).
+  useEffect(() => {
+    if (typeof window !== "undefined" && /Chrome|Edg/.test(navigator.userAgent)) {
+      setRefract(true);
+    }
+  }, []);
+
+  // Position the sliding capsule under the active tab.
+  useLayoutEffect(() => {
+    const tab = tabRefs.current[activeIndex];
+    const thumb = thumbRef.current;
+    if (!tab || !thumb) return;
+    thumb.style.width = `${tab.offsetWidth}px`;
+    thumb.style.transform = `translateX(${tab.offsetLeft}px)`;
+  }, [activeIndex, shrunk]);
 
   useEffect(() => {
-    let last = 0;
-    const onScroll = (event: Event) => {
-      const node = event.target;
-      const y = node instanceof HTMLElement ? node.scrollTop : window.scrollY;
-      const dock = document.querySelector<HTMLElement>(".dock");
-      glide.current = y % 160;
-      dock?.style.setProperty("--glide", `${glide.current}px`);
-      if (y <= 12) setCompact(false);
-      else if (y > last + 12) setCompact(true);
-      else if (y < last - 12) setCompact(false);
-      last = y;
+    const onResize = () => {
+      const tab = tabRefs.current[activeIndex];
+      const thumb = thumbRef.current;
+      if (!tab || !thumb) return;
+      thumb.style.width = `${tab.offsetWidth}px`;
+      thumb.style.transform = `translateX(${tab.offsetLeft}px)`;
     };
-    window.addEventListener("scroll", onScroll, { passive: true, capture: true });
-    return () => window.removeEventListener("scroll", onScroll, { capture: true });
+    window.addEventListener("resize", onResize);
+    return () => window.removeEventListener("resize", onResize);
+  }, [activeIndex]);
+
+  // Shrink on scroll down, expand on scroll up.
+  useEffect(() => {
+    let lastY = window.scrollY;
+    const onScroll = () => {
+      const y = window.scrollY;
+      if (y > lastY + 4 && y > 40) setShrunk(true);
+      else if (y < lastY - 4) setShrunk(false);
+      lastY = y;
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
   useEffect(() => {
     return () => {
-      if (hold.current) window.clearTimeout(hold.current);
+      if (holdTimer.current) window.clearTimeout(holdTimer.current);
     };
   }, []);
 
   if (HIDDEN.includes(path)) return null;
 
-  function pressStart() {
-    if (!compact || hold.current) return;
-    setHolding(true);
-    hold.current = window.setTimeout(() => {
-      setChat(true);
-      setHolding(false);
-      try {
-        navigator.vibrate?.(12);
-      } catch {
-        /* haptics are best-effort */
-      }
-    }, 460);
+  function show(index: number) {
+    const next = (index + ITEMS.length) % ITEMS.length;
+    navigate({ to: ITEMS[next].to });
   }
 
-  function pressEnd() {
-    if (hold.current) window.clearTimeout(hold.current);
-    hold.current = null;
+  function onPointerDown(event: ReactPointerEvent<HTMLElement>) {
+    pointer.current = { x: event.clientX, y: event.clientY };
+    held.current = false;
+    suppressClick.current = false;
+    setHolding(true);
+    if (shrunk) {
+      holdTimer.current = window.setTimeout(() => {
+        held.current = true;
+        setHolding(false);
+        setChat(true);
+        try {
+          navigator.vibrate?.(30);
+        } catch {
+          /* haptics are best-effort */
+        }
+      }, 2000);
+    }
+  }
+
+  function onPointerUp(event: ReactPointerEvent<HTMLElement>) {
+    if (holdTimer.current) window.clearTimeout(holdTimer.current);
     setHolding(false);
+    if (held.current) return;
+    const start = pointer.current;
+    pointer.current = null;
+    if (!start) return;
+    const dx = event.clientX - start.x;
+    const dy = event.clientY - start.y;
+    if (Math.max(Math.abs(dx), Math.abs(dy)) < 40) {
+      if (shrunk) setShrunk(false); // tap the shrunk pill to expand
+      return;
+    }
+    suppressClick.current = true;
+    if (Math.abs(dx) > Math.abs(dy)) show(activeIndex + (dx < 0 ? 1 : -1));
+    else show(activeIndex + (dy < 0 ? 1 : -1));
+  }
+
+  function onPointerCancel() {
+    if (holdTimer.current) window.clearTimeout(holdTimer.current);
+    setHolding(false);
+    pointer.current = null;
   }
 
   return (
     <>
-      <nav
-        aria-label={compact ? "Primary. Hold to open the assistant" : "Primary"}
-        className={cn("dock dock-liquid", compact && "is-compact", holding && "is-holding")}
-        onPointerDown={pressStart}
-        onPointerUp={pressEnd}
-        onPointerLeave={pressEnd}
-        onPointerCancel={pressEnd}
-        onContextMenu={(e) => e.preventDefault()}
-      >
-        <div className="dock-glass">
-          <div className="dock-links">
-            {ITEMS.map((item) => {
-              const on = path === item.to || path.startsWith(`${item.to}/`);
-              const Icon = item.icon;
-              return (
-                <Link
-                  key={item.to}
-                  to={item.to}
-                  className={cn("dock-link dock-link-liquid relative", on && "is-active")}
-                  aria-label={item.badge ? `${item.label}, ${item.badge} live` : item.label}
-                  aria-current={on ? "page" : undefined}
-                >
-                  <div className="flex items-center justify-center">
-                    <Icon className={cn("size-5", on && "text-primary-foreground")} />
-                  </div>
-                  {item.badge ? <span className="dock-badge">{item.badge}</span> : null}
-                </Link>
-              );
-            })}
-          </div>
-          <button
-            type="button"
-            className="dock-mark"
-            aria-label="Vantage. Hold to open the assistant"
-            onClick={() => compact && setChat(true)}
-            onPointerDown={pressStart}
-            onPointerUp={pressEnd}
-            onPointerLeave={pressEnd}
-            onPointerCancel={pressEnd}
-            onContextMenu={(e) => e.preventDefault()}
-          >
-            <span className="carve-refract" aria-hidden />
-            <span className="carve" aria-hidden />
-          </button>
-        </div>
-      </nav>
+      <div className={cn("amp-dock", shrunk && "is-shrunk")}>
+        <nav
+          className={cn("amp-nav amp-glass", holding && "is-holding", refract && "is-refract")}
+          aria-label={shrunk ? "Primary. Hold to open the assistant" : "Primary"}
+          onPointerDown={onPointerDown}
+          onPointerUp={onPointerUp}
+          onPointerCancel={onPointerCancel}
+          onPointerLeave={onPointerCancel}
+          onContextMenu={(event) => event.preventDefault()}
+        >
+          <span ref={thumbRef} className="amp-thumb" aria-hidden="true" />
+          {ITEMS.map((item, index) => {
+            const Icon = item.icon;
+            const active = index === activeIndex;
+            return (
+              <button
+                key={item.to}
+                ref={(element) => {
+                  tabRefs.current[index] = element;
+                }}
+                type="button"
+                className={cn("amp-tab", active && "is-active")}
+                aria-current={active ? "page" : undefined}
+                onClick={() => {
+                  if (suppressClick.current) {
+                    suppressClick.current = false;
+                    return;
+                  }
+                  show(index);
+                }}
+              >
+                <Icon />
+                <span>{item.label}</span>
+              </button>
+            );
+          })}
+          <span className="amp-vantage" aria-hidden="true">
+            Vantage
+          </span>
+        </nav>
+        <button
+          type="button"
+          className="amp-ai amp-glass"
+          aria-label="Open AI assistant"
+          onClick={() => setChat(true)}
+        >
+          <SparkleIcon />
+        </button>
+      </div>
       {chat && <Assistant presentation="screen" onClose={() => setChat(false)} />}
     </>
   );

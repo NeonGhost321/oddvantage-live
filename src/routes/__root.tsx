@@ -2,6 +2,7 @@ import { createRootRoute, HeadContent, Outlet, Scripts } from "@tanstack/react-r
 import { AuthProvider } from "@/lib/auth/provider";
 import { PageLoad } from "@/components/page-load";
 import { PageShell } from "@/components/page-transition";
+import { GlassDock } from "@/components/dock";
 import { TypeFit } from "@/components/type-fit";
 import { PreviewHostBridge } from "@/components/preview-host-bridge";
 import appCss from "../styles.css?url";
@@ -57,12 +58,18 @@ export const Route = createRootRoute({
             <feTurbulence type="fractalNoise" baseFrequency="0.012 0.02" numOctaves="2" seed="7" result="noise" />
             <feDisplacementMap id="warp-map" in="SourceGraphic" in2="noise" scale="4" xChannelSelector="R" yChannelSelector="G" />
           </filter>
+          <filter id="lens" x="0" y="0" width="100%" height="100%">
+            <feTurbulence type="fractalNoise" baseFrequency="0.008 0.012" numOctaves="2" seed="7" result="noise" />
+            <feGaussianBlur in="noise" stdDeviation="2" result="soft" />
+            <feDisplacementMap in="SourceGraphic" in2="soft" scale="26" xChannelSelector="R" yChannelSelector="G" />
+          </filter>
         </svg>
         <PreviewHostBridge />
         <AuthProvider>
           <PageShell>
             <Outlet />
           </PageShell>
+          <GlassDock />
           <PageLoad />
         </AuthProvider>
         <Scripts />
