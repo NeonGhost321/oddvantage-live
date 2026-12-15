@@ -1,5 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import { cn } from "@/lib/cn";
+import { asset } from "@/lib/asset";
 
 /**
  * ODD-Vantage brand lockup: the real uploaded logo artwork (chrome "odd"
@@ -9,7 +10,7 @@ import { cn } from "@/lib/cn";
 export function BrandLockup({ className }: { className?: string }) {
   return (
     <span className={cn("brand-lockup", className)}>
-      <img src="/odd-mark.png" alt="" className="brand-lockup-img" aria-hidden="true" />
+      <img src={asset("odd-mark.png")} alt="" className="brand-lockup-img" aria-hidden="true" />
     </span>
   );
 }

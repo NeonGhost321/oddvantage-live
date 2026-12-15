@@ -2,6 +2,7 @@ import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { useEffect } from "react";
 import { isAppMode } from "@/lib/app-mode";
 import { markSplashShown } from "@/lib/splash-gate";
+import { asset } from "@/lib/asset";
 
 export const Route = createFileRoute("/")({
   component: Splash,
@@ -33,7 +34,7 @@ function Splash() {
         void navigate({ to: isAppMode() ? "/home" : "/landing" });
       }}
     >
-      <img src="/odd-logo.jpg" alt="" className="splash-poster" aria-hidden="true" />
+      <img src={asset("odd-logo.jpg")} alt="" className="splash-poster" aria-hidden="true" />
       <svg className="cine-pitch" viewBox="0 0 400 260" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
         <g fill="none" stroke="currentColor" strokeWidth="1">
           <rect x="12" y="12" width="376" height="236" rx="2" />

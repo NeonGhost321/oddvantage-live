@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { markSplashShown, splashRecentlyShown } from "@/lib/splash-gate";
+import { asset } from "@/lib/asset";
 
 /** Full splash replayed on cold load / refresh / revisit of Landing and Home. */
 export function SplashGate() {
@@ -34,7 +35,7 @@ export function SplashGate() {
       aria-label="ODD Vantage is opening. Skip"
       onClick={skip}
     >
-      <img src="/odd-logo.jpg" alt="" className="splash-poster" aria-hidden="true" />
+      <img src={asset("odd-logo.jpg")} alt="" className="splash-poster" aria-hidden="true" />
       <svg className="cine-pitch" viewBox="0 0 400 260" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
         <g fill="none" stroke="currentColor" strokeWidth="1">
           <rect x="12" y="12" width="376" height="236" rx="2" />

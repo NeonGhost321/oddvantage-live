@@ -5,6 +5,7 @@ import { PageShell } from "@/components/page-transition";
 import { GlassDock } from "@/components/dock";
 import { TypeFit } from "@/components/type-fit";
 import { PreviewHostBridge } from "@/components/preview-host-bridge";
+import { asset } from "@/lib/asset";
 import appCss from "../styles.css?url";
 
 const APP_NAME = "ODD-Vantage";
@@ -24,14 +25,14 @@ export const Route = createRootRoute({
       { name: "author", content: APP_NAME },
       { property: "og:title", content: "ODD-Vantage — AI sports prediction & research" },
       { property: "og:description", content: "Model probability vs market price. 65K+ matches across 20 leagues." },
-      { property: "og:image", content: "/og.svg" },
+      { property: "og:image", content: asset("og.svg") },
       { property: "og:type", content: "website" },
     ],
     links: [
-      { rel: "icon", type: "image/svg+xml", href: "/favicon.svg" },
+      { rel: "icon", type: "image/svg+xml", href: asset("favicon.svg") },
       { rel: "stylesheet", href: appCss },
-      { rel: "manifest", href: "/manifest.webmanifest" },
-      { rel: "apple-touch-icon", href: "/__grok/icon-180.png" },
+      { rel: "manifest", href: asset("manifest.webmanifest") },
+      { rel: "apple-touch-icon", href: asset("__grok/icon-180.png") },
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
       {
