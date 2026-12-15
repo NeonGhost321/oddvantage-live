@@ -182,22 +182,27 @@
 .brand-lockup {
   position: relative;
   display: block;
-  aspect-ratio: 1.22 / 1;
+  aspect-ratio: 1300 / 780;
 }
-.odd-mark {
+.brand-lockup-img {
+  display: block;
   width: 100%;
-  height: 60%;
+  height: 100%;
+  object-fit: contain;
   filter:
-    drop-shadow(0 1px 0 oklch(100% 0 0 / 75%))
-    drop-shadow(0 12px 16px oklch(0% 0 0 / 38%));
+    drop-shadow(0 1px 0 oklch(100% 0 0 / 35%))
+    drop-shadow(0 10px 16px oklch(0% 0 0 / 45%));
+  animation: lemon-pulse 3.2s ease-in-out infinite;
 }
-.vantage-script {
-  width: 96%;
-  height: 44%;
+/* Full uploaded logo poster behind the splash pitch outlines. */
+.splash-poster {
   position: absolute;
-  left: 2%;
-  bottom: 0;
-  animation: lemon-pulse 2.8s ease-in-out infinite;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.92;
+  animation: odd-fade 0.9s ease both;
 }
 @keyframes lemon-pulse {
   0%, 100% {
@@ -247,13 +252,6 @@
   box-shadow: 0 0 18px var(--color-primary);
   transform: scaleX(0);
   animation: cine-line 3.4s cubic-bezier(0.22, 1, 0.36, 1) both;
-}
-.cine-mark .vantage-script {
-  z-index: 2;
-  transform-origin: 50% 0%;
-  animation:
-    lemon-pulse 2.8s ease-in-out infinite,
-    splash-vantage 3.4s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 @keyframes splash-vantage {
   0%, 46% { transform: translateY(0) scale(1); }
@@ -1316,7 +1314,7 @@
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .story-scroll { scroll-behavior: auto; scroll-snap-type: none; }
-  .marquee, .live-dot, .reveal, .edge-bar > span, .vantage-script, .cine-glow, .cine-line, .cine-mark, .cine-kicker, .load-ring, .load-core, .page-in-forward, .page-in-back, .chat-screen, .hero-in, .float, .float-delayed, .shimmer, .status-dot, .cine-pitch, .cine-ring, .cine-streak, .cine-fill, .landing-particles span, .board-enter {
+  .marquee, .live-dot, .reveal, .edge-bar > span, .brand-lockup-img, .cine-glow, .cine-line, .cine-mark, .cine-kicker, .load-ring, .load-core, .page-in-forward, .page-in-back, .chat-screen, .hero-in, .float, .float-delayed, .shimmer, .status-dot, .cine-pitch, .cine-ring, .cine-streak, .cine-fill, .landing-particles span, .board-enter {
     animation: none !important;
   }
   .cine-pitch { opacity: 0.12; }

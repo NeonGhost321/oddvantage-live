@@ -1,5 +1,4 @@
 import { useEffect, useRef, useState } from "react";
-import { BrandLockup } from "@/components/logo";
 import { markSplashShown, splashRecentlyShown } from "@/lib/splash-gate";
 
 /** Full splash replayed on cold load / refresh / revisit of Landing and Home. */
@@ -35,6 +34,7 @@ export function SplashGate() {
       aria-label="ODD Vantage is opening. Skip"
       onClick={skip}
     >
+      <img src="/odd-logo.jpg" alt="" className="splash-poster" aria-hidden="true" />
       <svg className="cine-pitch" viewBox="0 0 400 260" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
         <g fill="none" stroke="currentColor" strokeWidth="1">
           <rect x="12" y="12" width="376" height="236" rx="2" />
@@ -57,9 +57,6 @@ export function SplashGate() {
       <span className="cine-streak s2" aria-hidden />
       <span className="cine-streak s3" aria-hidden />
       <span className="cine-ring" aria-hidden />
-      <span className="cine-mark">
-        <BrandLockup className="w-[7.7rem] sm:w-[9.9rem]" />
-      </span>
       <span className="cine-kicker">Sports intelligence</span>
       <span className="cine-sub">Model · Market · Match</span>
       <span className="cine-track" aria-hidden>
