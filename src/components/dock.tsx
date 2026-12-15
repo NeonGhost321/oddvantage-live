@@ -8,7 +8,6 @@
  *  - shrink on scroll down, expand on scroll up
  *  - swipe left/up = next page, right/down = previous page
  *  - hold the shrunk pill for 2 seconds to open the chatbot
- *  - refraction filter on Chromium, blur fallback elsewhere
  *
  * Real routes (/feed, /home, /research) and the app's Assistant power the
  * behaviour so it is fully functional, not a static mock.
@@ -20,6 +19,7 @@ import type { PointerEvent as ReactPointerEvent } from "react";
 import { Assistant } from "@/components/assistant";
 import { cn } from "@/lib/cn";
 import { asset } from "@/lib/asset";
+import { subscribeScrollY } from "@/lib/scroll-hub";
 
 function FeedIcon() {
   return (
@@ -49,15 +49,6 @@ function ResearchIcon() {
   );
 }
 
-function SparkleIcon() {
-  return (
-    <svg viewBox="0 0 24 24" aria-hidden="true">
-      <path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z" />
-      <path d="M19 16l.7 2 2 .7-2 .7-.7 2-.7-2-2-.7 2-.7z" />
-    </svg>
-  );
-}
-
 const ITEMS = [
   { to: "/feed", label: "Feed", icon: FeedIcon },
   { to: "/home", label: "Home", icon: HomeIcon },
@@ -73,7 +64,6 @@ export function GlassDock() {
   const [shrunk, setShrunk] = useState(false);
   const [holding, setHolding] = useState(false);
   const [chat, setChat] = useState(false);
-  const [refract, setRefract] = useState(false);
 
   const tabRefs = useRef<(HTMLButtonElement | null)[]>([]);
   const thumbRef = useRef<HTMLSpanElement>(null);
@@ -87,13 +77,6 @@ export function GlassDock() {
     ITEMS.findIndex((item) => path === item.to || path.startsWith(`${item.to}/`)),
   );
 
-  // Refraction only where backdrop-filter: url() is supported (Chromium/Edge).
-  useEffect(() => {
-    if (typeof window !== "undefined" && /Chrome|Edg/.test(navigator.userAgent)) {
-      setRefract(true);
-    }
-  }, []);
-
   // Position the sliding capsule under the active tab.
   useLayoutEffect(() => {
     const tab = tabRefs.current[activeIndex];
@@ -104,28 +87,33 @@ export function GlassDock() {
   }, [activeIndex, shrunk]);
 
   useEffect(() => {
+    let raf = 0;
     const onResize = () => {
-      const tab = tabRefs.current[activeIndex];
-      const thumb = thumbRef.current;
-      if (!tab || !thumb) return;
-      thumb.style.width = `${tab.offsetWidth}px`;
-      thumb.style.transform = `translateX(${tab.offsetLeft}px)`;
+      if (raf) return;
+      raf = window.requestAnimationFrame(() => {
+        raf = 0;
+        const tab = tabRefs.current[activeIndex];
+        const thumb = thumbRef.current;
+        if (!tab || !thumb) return;
+        thumb.style.width = `${tab.offsetWidth}px`;
+        thumb.style.transform = `translateX(${tab.offsetLeft}px)`;
+      });
     };
     window.addEventListener("resize", onResize);
-    return () => window.removeEventListener("resize", onResize);
+    return () => {
+      window.removeEventListener("resize", onResize);
+      if (raf) window.cancelAnimationFrame(raf);
+    };
   }, [activeIndex]);
 
-  // Shrink on scroll down, expand on scroll up.
+  // Shrink on scroll down, expand on scroll up (shared scroll hub).
   useEffect(() => {
     let lastY = window.scrollY;
-    const onScroll = () => {
-      const y = window.scrollY;
-      if (y > lastY + 4 && y > 40) setShrunk(true);
-      else if (y < lastY - 4) setShrunk(false);
+    return subscribeScrollY((y) => {
+      if (y > lastY + 4 && y > 40) setShrunk((prev) => (prev ? prev : true));
+      else if (y < lastY - 4) setShrunk((prev) => (prev ? false : prev));
       lastY = y;
-    };
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
+    });
   }, []);
 
   useEffect(() => {
@@ -188,7 +176,7 @@ export function GlassDock() {
     <>
       <div className={cn("amp-dock", shrunk && "is-shrunk")} data-onboard="dock">
         <nav
-          className={cn("amp-nav amp-glass", holding && "is-holding", refract && "is-refract")}
+          className={cn("amp-nav amp-glass", holding && "is-holding")}
           aria-label={shrunk ? "Primary. Hold to open the assistant" : "Primary"}
           onPointerDown={onPointerDown}
           onPointerUp={onPointerUp}
@@ -226,14 +214,6 @@ export function GlassDock() {
             <img src={asset("vantage-only.png")} alt="" className="amp-vantage-img" />
           </span>
         </nav>
-        <button
-          type="button"
-          className="amp-ai amp-glass"
-          aria-label="Open AI assistant"
-          onClick={() => setChat(true)}
-        >
-          <SparkleIcon />
-        </button>
       </div>
       {chat && <Assistant presentation="screen" onClose={() => setChat(false)} />}
     </>

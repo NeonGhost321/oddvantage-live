@@ -87,8 +87,8 @@
   background:
     linear-gradient(160deg, oklch(100% 0 0 / 7%), oklch(100% 0 0 / 0) 42%),
     color-mix(in oklab, var(--color-surface) 52%, transparent);
-  -webkit-backdrop-filter: blur(28px) saturate(180%);
-  backdrop-filter: blur(28px) saturate(180%);
+  -webkit-backdrop-filter: blur(14px) saturate(150%);
+  backdrop-filter: blur(14px) saturate(150%);
   border: 1px solid oklch(100% 0 0 / 8%);
   box-shadow:
     inset 0 1px 1px oklch(100% 0 0 / 16%),
@@ -430,18 +430,8 @@
   100% { opacity: 0; transform: scaleY(1); }
 }
 @keyframes lemon-pulse {
-  0%, 100% {
-    opacity: 0.86;
-    filter:
-      drop-shadow(0 0 2px oklch(94% 0.2 128 / 80%))
-      drop-shadow(0 0 8px oklch(88% 0.21 128 / 35%));
-  }
-  50% {
-    opacity: 1;
-    filter:
-      drop-shadow(0 0 5px oklch(97% 0.16 125 / 95%))
-      drop-shadow(0 0 16px oklch(90% 0.22 128 / 62%));
-  }
+  0%, 100% { opacity: 0.88; }
+  50% { opacity: 1; }
 }
 
 .splash-cine {
@@ -705,20 +695,18 @@
 }
 .page-in-forward,
 .page-in-back {
-  animation-duration: 0.55s;
+  animation-duration: 0.28s;
   animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
   animation-fill-mode: both;
-  animation-delay: 0.5s;
-  will-change: transform, opacity;
 }
 .page-in-forward { animation-name: page-in-forward; }
 .page-in-back { animation-name: page-in-back; }
 @keyframes page-in-forward {
-  from { opacity: 0; transform: scale(0.965) translateY(10px); }
+  from { opacity: 0; transform: translateY(8px); }
   to { opacity: 1; transform: none; }
 }
 @keyframes page-in-back {
-  from { opacity: 0; transform: scale(1.045); }
+  from { opacity: 0; transform: translateY(-6px); }
   to { opacity: 1; transform: none; }
 }
 
@@ -1228,7 +1216,7 @@
   background:
     linear-gradient(160deg, oklch(100% 0 0 / 6%), oklch(100% 0 0 / 0) 45%),
     color-mix(in oklab, var(--color-surface) 48%, transparent);
-  -webkit-backdrop-filter: blur(26px) saturate(175%);
+  -webkit-backdrop-filter: blur(16px) saturate(155%);
   backdrop-filter: blur(26px) saturate(175%);
   border: 1px solid oklch(100% 0 0 / 7%);
   box-shadow:
@@ -1241,8 +1229,8 @@
   background:
     linear-gradient(160deg, oklch(100% 0 0 / 10%), oklch(100% 0 0 / 0) 45%),
     color-mix(in oklab, var(--color-surface) 58%, transparent);
-  -webkit-backdrop-filter: blur(32px) saturate(190%);
-  backdrop-filter: blur(32px) saturate(190%);
+  -webkit-backdrop-filter: blur(18px) saturate(165%);
+  backdrop-filter: blur(18px) saturate(165%);
   border: 1px solid oklch(100% 0 0 / 9%);
   box-shadow:
     inset 0 1px 1px oklch(100% 0 0 / 18%),
@@ -1254,8 +1242,8 @@
   background:
     linear-gradient(160deg, oklch(100% 0 0 / 4%), oklch(100% 0 0 / 0) 50%),
     color-mix(in oklab, var(--color-surface) 38%, transparent);
-  -webkit-backdrop-filter: blur(22px) saturate(155%);
-  backdrop-filter: blur(22px) saturate(155%);
+  -webkit-backdrop-filter: blur(14px) saturate(145%);
+  backdrop-filter: blur(14px) saturate(145%);
   border: 1px solid oklch(100% 0 0 / 8%);
   box-shadow:
     inset 0 1px 0 oklch(100% 0 0 / 12%),
@@ -1266,8 +1254,8 @@
   background:
     linear-gradient(160deg, color-mix(in oklab, var(--color-primary) 8%, transparent), oklch(100% 0 0 / 0) 45%),
     color-mix(in oklab, var(--color-surface) 52%, transparent);
-  -webkit-backdrop-filter: blur(28px) saturate(195%);
-  backdrop-filter: blur(28px) saturate(195%);
+  -webkit-backdrop-filter: blur(16px) saturate(165%);
+  backdrop-filter: blur(16px) saturate(165%);
   border: 1px solid oklch(100% 0 0 / 12%);
   border-left: 1px solid color-mix(in oklab, var(--color-primary) 30%, transparent);
   box-shadow:
@@ -1626,12 +1614,9 @@
 
 /* --- Scroll water warp: refracts content behind glass while scrolling --- */
 @supports (backdrop-filter: url(#water-warp)) {
-  .glass,
-  .glass-pane,
-  .glass-pane-strong,
-  .glass-pane-soft,
-  .glass-pane-vivid {
-    backdrop-filter: blur(24px) saturate(170%) url(#water-warp);
+  .glass-nav,
+  .amp-glass {
+    backdrop-filter: blur(20px) saturate(165%) url(#water-warp);
   }
 }
 /* Cross-browser caustic warp layer: Safari/WebView fallback shimmer over glass */
@@ -1660,6 +1645,14 @@
   opacity: var(--warp-o, 0);
   transform: scale(1.05);
   animation: warp-drift 7s linear infinite;
+  animation-play-state: paused;
+}
+[data-warping="1"] .glass::before,
+[data-warping="1"] .glass-pane::before,
+[data-warping="1"] .glass-pane-strong::before,
+[data-warping="1"] .glass-pane-soft::before,
+[data-warping="1"] .glass-pane-vivid::before {
+  animation-play-state: running;
 }
 @keyframes warp-drift {
   from { background-position: 0 0; }
@@ -1703,10 +1696,6 @@
     inset 0 -1px 1px oklch(100% 0 0 / 15%),
     inset 0 0 18px oklch(100% 0 0 / 8%);
   overflow: hidden;
-}
-.amp-glass.is-refract {
-  -webkit-backdrop-filter: blur(14px) saturate(190%);
-  backdrop-filter: url(#lens) blur(14px) saturate(190%);
 }
 .amp-glass::before {
   content: "";
@@ -1852,3 +1841,60 @@
   from { opacity: 0; transform: translateY(28px) scale(0.98); }
   to { opacity: 1; transform: none; }
 }
+
+/* ============================================================================
+   ADAPTIVE LAYOUT — device profile tokens (set by TypeFit on <html>:
+   --app-w/--app-h/--aspect, data-aspect bucket, data-short-height).
+   Navbar, header, hero and pop-ups size themselves per display.
+   ============================================================================ */
+
+/* Logged-in home hero lockup: at least a quarter of the viewport length. */
+.home-hero-logo {
+  width: clamp(10rem, 42vw, 17rem);
+  margin-inline: auto;
+}
+.home-hero-logo .brand-lockup-img { animation: none; }
+
+/* Shared icon chip: glyph optically centred in a fixed token box,
+   label sits beside it — used by pop-up headers and icon rows. */
+.icon-chip {
+  display: inline-grid;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  flex: none;
+  border-radius: 999px;
+  background: color-mix(in oklab, var(--color-primary) 15%, transparent);
+  color: var(--color-primary);
+}
+.icon-chip svg { width: 1rem; height: 1rem; align-self: center; }
+[data-pointer="coarse"] .icon-chip { width: 2.75rem; height: 2.75rem; }
+
+/* Pop-ups fit the display: sheets never exceed the small viewport,
+   text inside keeps a readable floor, landscape gets roomier sheets. */
+.intel-panel > div {
+  width: min(94vw, 34rem);
+  max-height: min(92dvh, calc(var(--app-h, 92dvh)));
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+.intel-panel p { line-height: 1.5; }
+@media (max-height: 500px) {
+  .intel-panel > div { width: min(96vw, 46rem); }
+  .chat-screen { width: min(96vw, 36rem); height: min(92dvh, 36rem); }
+  .amp-dock { bottom: calc(10px + env(safe-area-inset-bottom)); }
+  .amp-nav { height: 46px; }
+}
+@media (min-aspect-ratio: 16/10) {
+  .amp-dock { max-width: 30rem; }
+  .amp-nav { height: 56px; }
+  .amp-tab svg { width: 20px; height: 20px; }
+  .header-logo { width: 5.2rem; height: 3.13rem; }
+}
+@media (max-width: 380px) {
+  .header-logo { width: 3.9rem; height: 2.35rem; }
+  .amp-dock { min-width: 0; width: calc(100vw - 5.4rem); }
+}
+
+/* Long landing sections render lazily off-screen. */
+.landing-section { content-visibility: auto; contain-intrinsic-size: auto 36rem; }

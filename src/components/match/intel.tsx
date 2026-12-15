@@ -313,7 +313,7 @@ function DetailSheet({ card, event, onClose }: { card: IntelCard; event: Fixture
         <div className="glass-pane-strong pointer-events-auto w-full max-w-lg overflow-y-auto rounded-t-3xl p-5 sm:rounded-3xl">
           <div className="flex items-start justify-between gap-3">
             <div className="flex items-center gap-2.5">
-              <span className="grid size-9 place-items-center rounded-full bg-primary/15 text-primary">
+              <span className="icon-chip">
                 <Icon className="size-4" />
               </span>
               <div>

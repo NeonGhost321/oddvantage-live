@@ -13,6 +13,7 @@ import {
 } from "lucide-react";
 import { useState } from "react";
 import { Shell } from "@/components/shell";
+import { BrandLockup } from "@/components/logo";
 import { ScrollReveal } from "@/components/scroll-reveal";
 import { SplashGate } from "@/components/splash-gate";
 import { DisclaimerGate } from "@/components/disclaimer-gate";
@@ -70,6 +71,9 @@ function Home() {
       <ScrollReveal>
       <section className="glass relative overflow-hidden rounded-2xl p-4">
         <div className="pointer-events-none absolute -top-16 -right-10 size-48 rounded-full bg-primary/15 blur-3xl" aria-hidden />
+        {sessionUser && (
+          <BrandLockup className="home-hero-logo relative z-[1] mb-4" />
+        )}
         <div className="relative flex flex-wrap items-start justify-between gap-3">
           <div>
             <p className="font-mono text-[0.62rem] uppercase tracking-[0.18em] text-primary">

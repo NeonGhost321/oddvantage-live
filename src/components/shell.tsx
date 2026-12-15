@@ -1,9 +1,10 @@
-import { Link, useRouterState } from "@tanstack/react-router";
-import { ChevronLeft, LayoutGrid, Zap, Crown, Bell, User } from "lucide-react";
+import { Link } from "@tanstack/react-router";
+import { ChevronLeft, LayoutGrid, Crown, Bell, User } from "lucide-react";
 import { HeaderWordmark } from "@/components/logo";
 import { useEffect, useState, type ReactNode } from "react";
 import { cn } from "@/lib/cn";
 import { useUI } from "@/lib/ui-store";
+import { subscribeScrollY } from "@/lib/scroll-hub";
 
 export function Shell({
   title,
@@ -29,12 +30,7 @@ export function Shell({
   // shrinks into the odd (which grows 20%), the floating menu/profile
   // buttons lose their circular outline, and the dock shrinks (its own
   // listener) revealing the odd + Vantage lockup.
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 40);
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
+  useEffect(() => subscribeScrollY((y) => setScrolled((prev) => (prev === y > 40 ? prev : y > 40))), []);
 
   return (
     <div

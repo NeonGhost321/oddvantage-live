@@ -28,17 +28,17 @@ export function PageLoad() {
       const cap = finished ? 100 : 90;
       value = Math.min(cap, value + Math.max(0.8, (cap - value) * 0.14));
       setProgress(value);
-    }, 50);
+    }, 80);
 
     const finish = () => {
       finished = true;
       value = 100;
       setProgress(100);
-      window.setTimeout(() => setOn(false), 240);
-      window.setTimeout(() => setGone(true), 640);
+      window.setTimeout(() => setOn(false), 140);
+      window.setTimeout(() => setGone(true), 420);
     };
 
-    const min = window.setTimeout(finish, 620);
+    const min = window.setTimeout(finish, 240);
     return () => {
       window.clearInterval(tick);
       window.clearTimeout(min);
