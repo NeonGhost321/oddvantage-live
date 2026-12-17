@@ -47,6 +47,7 @@ import { Route as TermsRouteImport } from './routes/terms'
 import { Route as VipRouteImport } from './routes/vip'
 import { Route as VoltDeskRouteImport } from './routes/volt-desk'
 import { Route as WeatherRouteImport } from './routes/weather'
+import { Route as WelcomeRouteImport } from './routes/welcome'
 import { Route as MatchEventIdRouteImport } from './routes/match.$eventId'
 
 const IndexRoute = IndexRouteImport.update({
@@ -239,6 +240,11 @@ const WeatherRoute = WeatherRouteImport.update({
   path: '/weather',
   getParentRoute: () => rootRouteImport,
 } as any)
+const WelcomeRoute = WelcomeRouteImport.update({
+  id: '/welcome',
+  path: '/welcome',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const MatchEventIdRoute = MatchEventIdRouteImport.update({
   id: '/match/$eventId',
   path: '/match/$eventId',
@@ -284,6 +290,7 @@ export interface FileRoutesByFullPath {
   '/vip': typeof VipRoute
   '/volt-desk': typeof VoltDeskRoute
   '/weather': typeof WeatherRoute
+  '/welcome': typeof WelcomeRoute
   '/match/$eventId': typeof MatchEventIdRoute
 }
 export interface FileRoutesByTo {
@@ -325,6 +332,7 @@ export interface FileRoutesByTo {
   '/vip': typeof VipRoute
   '/volt-desk': typeof VoltDeskRoute
   '/weather': typeof WeatherRoute
+  '/welcome': typeof WelcomeRoute
   '/match/$eventId': typeof MatchEventIdRoute
 }
 export interface FileRoutesById {
@@ -367,6 +375,7 @@ export interface FileRoutesById {
   '/vip': typeof VipRoute
   '/volt-desk': typeof VoltDeskRoute
   '/weather': typeof WeatherRoute
+  '/welcome': typeof WelcomeRoute
   '/match/$eventId': typeof MatchEventIdRoute
 }
 export interface FileRouteTypes {
@@ -410,6 +419,7 @@ export interface FileRouteTypes {
     | '/vip'
     | '/volt-desk'
     | '/weather'
+    | '/welcome'
     | '/match/$eventId'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -451,6 +461,7 @@ export interface FileRouteTypes {
     | '/vip'
     | '/volt-desk'
     | '/weather'
+    | '/welcome'
     | '/match/$eventId'
   id:
     | '__root__'
@@ -492,6 +503,7 @@ export interface FileRouteTypes {
     | '/vip'
     | '/volt-desk'
     | '/weather'
+    | '/welcome'
     | '/match/$eventId'
   fileRoutesById: FileRoutesById
 }
@@ -534,6 +546,7 @@ export interface RootRouteChildren {
   VipRoute: typeof VipRoute
   VoltDeskRoute: typeof VoltDeskRoute
   WeatherRoute: typeof WeatherRoute
+  WelcomeRoute: typeof WelcomeRoute
   MatchEventIdRoute: typeof MatchEventIdRoute
 }
 
@@ -805,6 +818,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof WeatherRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/welcome': {
+      id: '/welcome'
+      path: '/welcome'
+      fullPath: '/welcome'
+      preLoaderRoute: typeof WelcomeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/match/$eventId': {
       id: '/match/$eventId'
       path: '/match/$eventId'
@@ -854,6 +874,7 @@ const rootRouteChildren: RootRouteChildren = {
   VipRoute: VipRoute,
   VoltDeskRoute: VoltDeskRoute,
   WeatherRoute: WeatherRoute,
+  WelcomeRoute: WelcomeRoute,
   MatchEventIdRoute: MatchEventIdRoute,
 }
 export const routeTree = rootRouteImport
