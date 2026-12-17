@@ -12,7 +12,8 @@ export function PageLoad() {
   const [gone, setGone] = useState(true);
 
   useLayoutEffect(() => {
-    if (pathname === "/" || pathname === "/landing") {
+    // Splash/cinematic routes handle their own intro; skip the load sheet.
+    if (pathname === "/" || pathname === "/landing" || pathname === "/welcome") {
       setOn(false);
       setGone(true);
       return;
