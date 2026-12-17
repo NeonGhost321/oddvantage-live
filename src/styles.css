@@ -1715,7 +1715,7 @@
 .amp-nav {
   position: relative;
   flex: 1;
-  height: 51px;
+  height: 61px;
   padding: 4px;
   display: flex;
   touch-action: none;
@@ -1723,7 +1723,7 @@
   -webkit-user-select: none;
   transition: height 0.5s var(--amp-spring), transform 0.35s var(--amp-spring);
 }
-.amp-dock.is-shrunk .amp-nav { height: 34px; }
+.amp-dock.is-shrunk .amp-nav { height: 41px; }
 .amp-nav.is-holding { transform: scale(1.06); }
 
 .amp-thumb {
@@ -1883,11 +1883,11 @@
   .intel-panel > div { width: min(96vw, 46rem); }
   .chat-screen { width: min(96vw, 36rem); height: min(92dvh, 36rem); }
   .amp-dock { bottom: calc(10px + env(safe-area-inset-bottom)); }
-  .amp-nav { height: 46px; }
+  .amp-nav { height: 55px; }
 }
 @media (min-aspect-ratio: 16/10) {
   .amp-dock { max-width: 30rem; }
-  .amp-nav { height: 56px; }
+  .amp-nav { height: 67px; }
   .amp-tab svg { width: 20px; height: 20px; }
   .header-logo { width: 5.2rem; height: 3.13rem; }
 }
