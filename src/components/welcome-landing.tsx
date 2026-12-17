@@ -1,40 +1,28 @@
-import { Link, useNavigate } from "@tanstack/react-router";
+import { Link } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { SplashScreen, SPLASH_DURATION_MS, SPLASH_REDUCED_MS } from "@/components/splash-screen";
 import { asset } from "@/lib/asset";
-import { isAppMode } from "@/lib/app-mode";
-import { markSplashShown } from "@/lib/splash-gate";
 import { cn } from "@/lib/cn";
 
 /**
- * Cinematic entry: ApolloT3ch.inc -> pure black -> ODDVantage splash
- * assembles -> reverse to black -> minimal landing (greymac-style).
- * Default / entry and /welcome both use this. App-mode returning users
- * skip straight to /home.
+ * STANDALONE preview landing (separate from the original / entry).
+ * Sequence: ApolloT3ch.inc -> pure black -> ODDVantage splash assembles
+ * -> reverse to black -> minimal landing (greymac-style).
+ * Route: /welcome
  */
 export function WelcomeLanding() {
-  const navigate = useNavigate();
   const [phase, setPhase] = useState<"splash" | "reversing" | "landing">("splash");
 
   useEffect(() => {
-    if (isAppMode() && sessionStorage.getItem("odd-splash")) {
-      void navigate({ to: "/home", replace: true });
-      return;
-    }
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const total = reduced ? SPLASH_REDUCED_MS : SPLASH_DURATION_MS;
     const t1 = window.setTimeout(() => setPhase("reversing"), Math.max(0, total - 1200));
-    const t2 = window.setTimeout(() => {
-      sessionStorage.setItem("odd-splash", "1");
-      markSplashShown();
-      if (isAppMode()) void navigate({ to: "/home", replace: true });
-      else setPhase("landing");
-    }, total);
+    const t2 = window.setTimeout(() => setPhase("landing"), total);
     return () => {
       window.clearTimeout(t1);
       window.clearTimeout(t2);
     };
-  }, [navigate]);
+  }, []);
 
   if (phase !== "landing") {
     return (
@@ -45,12 +33,7 @@ export function WelcomeLanding() {
           phase === "reversing" && "is-reversing",
         )}
         aria-label="ODD Vantage is opening. Skip to landing"
-        onClick={() => {
-          sessionStorage.setItem("odd-splash", "1");
-          markSplashShown();
-          if (isAppMode()) void navigate({ to: "/home", replace: true });
-          else setPhase("landing");
-        }}
+        onClick={() => setPhase("landing")}
       >
         <SplashScreen />
       </button>
@@ -79,7 +62,7 @@ function LandingScene() {
       <div className="wl-grain" aria-hidden="true" />
       <div className="wl-vignette" aria-hidden="true" />
 
-      <nav className="wl-notch" aria-label="Welcome">
+      <nav className="wl-notch" aria-label="Welcome preview">
         <span className="wl-notch-links">
           <Link to="/feed">Feed</Link>
           <Link to="/research">Research</Link>
