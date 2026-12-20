@@ -29,6 +29,61 @@
   --radius-2xl: 1.25rem;
 }
 
+/* MotionSites redesign tokens (extracted via design-md-inspector from motionsites.ai/preview/smoothie-bowls) */
+@theme {
+  --ms-font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --ms-font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+
+  --ms-color-bg: #0b0b0c;
+  --ms-color-bg-elevated: #121214;
+  --ms-color-bg-subtle: #1a1a1e;
+  --ms-color-fg: #ffffff;
+  --ms-color-fg-muted: #a1a1aa;
+  --ms-color-fg-subtle: #71717a;
+  --ms-color-border: #27272a;
+  --ms-color-border-muted: #3f3f46;
+  --ms-color-border-strong: #52525b;
+  --ms-color-accent: #8b5cf6;
+  --ms-color-accent-fg: #ffffff;
+  --ms-color-focus-ring: #8b5cf6;
+
+  --ms-radius-xs: 2px;
+  --ms-radius-sm: 4px;
+  --ms-radius-md: 6px;
+  --ms-radius-lg: 8px;
+  --ms-radius-xl: 12px;
+  --ms-radius-2xl: 16px;
+
+  --ms-space-1: 0.25rem;
+  --ms-space-2: 0.5rem;
+  --ms-space-3: 0.75rem;
+  --ms-space-4: 1rem;
+  --ms-space-5: 1.25rem;
+  --ms-space-6: 1.5rem;
+  --ms-space-8: 2rem;
+  --ms-space-10: 2.5rem;
+
+  --ms-text-xs: 0.75rem;
+  --ms-text-sm: 0.875rem;
+  --ms-text-base: 1rem;
+  --ms-text-lg: 1.125rem;
+  --ms-text-xl: 1.25rem;
+  --ms-text-2xl: 1.5rem;
+  --ms-text-3xl: 1.875rem;
+  --ms-text-4xl: 2.25rem;
+
+  --ms-leading-tight: 1.25;
+  --ms-leading-normal: 1.5;
+  --ms-tracking-tight: -0.02em;
+  --ms-tracking-display: -0.03em;
+
+  --ms-motion-quick: 150ms;
+  --ms-motion-fast: 250ms;
+  --ms-motion-slow: 400ms;
+  --ms-ease-smooth-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ms-ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+}
+
 @layer base {
   html {
     scroll-behavior: smooth;

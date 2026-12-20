@@ -38,6 +38,7 @@ import { Route as PredictionsRouteImport } from './routes/predictions'
 import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as ProfileRouteImport } from './routes/profile'
 import { Route as ProgressionRouteImport } from './routes/progression'
+import { Route as RedesignRouteImport } from './routes/redesign'
 import { Route as ResearchRouteImport } from './routes/research'
 import { Route as SelectionsRouteImport } from './routes/selections'
 import { Route as SlipRouteImport } from './routes/slip'
@@ -195,6 +196,11 @@ const ProgressionRoute = ProgressionRouteImport.update({
   path: '/progression',
   getParentRoute: () => rootRouteImport,
 } as any)
+const RedesignRoute = RedesignRouteImport.update({
+  id: '/redesign',
+  path: '/redesign',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ResearchRoute = ResearchRouteImport.update({
   id: '/research',
   path: '/research',
@@ -281,6 +287,7 @@ export interface FileRoutesByFullPath {
   '/privacy': typeof PrivacyRoute
   '/profile': typeof ProfileRoute
   '/progression': typeof ProgressionRoute
+  '/redesign': typeof RedesignRoute
   '/research': typeof ResearchRoute
   '/selections': typeof SelectionsRoute
   '/slip': typeof SlipRoute
@@ -323,6 +330,7 @@ export interface FileRoutesByTo {
   '/privacy': typeof PrivacyRoute
   '/profile': typeof ProfileRoute
   '/progression': typeof ProgressionRoute
+  '/redesign': typeof RedesignRoute
   '/research': typeof ResearchRoute
   '/selections': typeof SelectionsRoute
   '/slip': typeof SlipRoute
@@ -366,6 +374,7 @@ export interface FileRoutesById {
   '/privacy': typeof PrivacyRoute
   '/profile': typeof ProfileRoute
   '/progression': typeof ProgressionRoute
+  '/redesign': typeof RedesignRoute
   '/research': typeof ResearchRoute
   '/selections': typeof SelectionsRoute
   '/slip': typeof SlipRoute
@@ -410,6 +419,7 @@ export interface FileRouteTypes {
     | '/privacy'
     | '/profile'
     | '/progression'
+    | '/redesign'
     | '/research'
     | '/selections'
     | '/slip'
@@ -452,6 +462,7 @@ export interface FileRouteTypes {
     | '/privacy'
     | '/profile'
     | '/progression'
+    | '/redesign'
     | '/research'
     | '/selections'
     | '/slip'
@@ -494,6 +505,7 @@ export interface FileRouteTypes {
     | '/privacy'
     | '/profile'
     | '/progression'
+    | '/redesign'
     | '/research'
     | '/selections'
     | '/slip'
@@ -537,6 +549,7 @@ export interface RootRouteChildren {
   PrivacyRoute: typeof PrivacyRoute
   ProfileRoute: typeof ProfileRoute
   ProgressionRoute: typeof ProgressionRoute
+  RedesignRoute: typeof RedesignRoute
   ResearchRoute: typeof ResearchRoute
   SelectionsRoute: typeof SelectionsRoute
   SlipRoute: typeof SlipRoute
@@ -755,6 +768,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ProgressionRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/redesign': {
+      id: '/redesign'
+      path: '/redesign'
+      fullPath: '/redesign'
+      preLoaderRoute: typeof RedesignRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/research': {
       id: '/research'
       path: '/research'
@@ -865,6 +885,7 @@ const rootRouteChildren: RootRouteChildren = {
   PrivacyRoute: PrivacyRoute,
   ProfileRoute: ProfileRoute,
   ProgressionRoute: ProgressionRoute,
+  RedesignRoute: RedesignRoute,
   ResearchRoute: ResearchRoute,
   SelectionsRoute: SelectionsRoute,
   SlipRoute: SlipRoute,
