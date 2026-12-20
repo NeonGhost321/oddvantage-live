@@ -39,6 +39,8 @@ export const Route = createRootRoute({
         rel: "stylesheet",
         href: "https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=Inter+Tight:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Kaushan+Script&display=swap",
       },
+      { rel: "stylesheet", href: "https://fonts.googleapis.com/css2?family=Castoro:ital@0;1&display=block" },
+      { rel: "stylesheet", href: "https://fonts.googleapis.com/css2?family=Jost:wght@400..700&display=block" },
     ],
   }),
   component: () => (
