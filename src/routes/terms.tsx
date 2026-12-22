@@ -2,6 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { Shell } from "@/components/shell";
 import { ScrollReveal } from "@/components/scroll-reveal";
 import { Panel, Section } from "@/components/app-ui";
+import { ParentBrandFooter, ParentBrandHero } from "@/components/logo";
 
 export const Route = createFileRoute("/terms")({
   component: Terms,
@@ -10,6 +11,7 @@ export const Route = createFileRoute("/terms")({
 function Terms() {
   return (
     <Shell title="Terms of Use" subtitle="Legal">
+      <ParentBrandHero className="mb-6" />
       <Panel className="p-5 bg-[var(--ms-color-bg)] border-b border-[var(--ms-color-border)]/40">
         <p className="text-sm leading-relaxed text-[var(--ms-color-fg-muted)]">
           ODD-Vantage provides sports research, model probabilities, and informational content. It is not a bookmaker, does not accept stakes, and does not guarantee outcomes.
@@ -40,6 +42,7 @@ function Terms() {
           See also <Link to="/privacy" className="text-[var(--ms-color-accent)] hover:underline">Privacy</Link> and <Link to="/contact" className="text-[var(--ms-color-accent)] hover:underline">Contact</Link>.
         </p>
       </Panel>
+      <ParentBrandFooter className="mt-6" />
     </Shell>
   );
 }

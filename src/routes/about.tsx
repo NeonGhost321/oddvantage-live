@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { Shell } from "@/components/shell";
-import { BrandLockup } from "@/components/logo";
+import { BrandLockup, ParentBrandFooter, ParentBrandHero } from "@/components/logo";
 import { ScrollReveal } from "@/components/scroll-reveal";
 import { cn } from "@/lib/cn";
 
@@ -18,6 +18,7 @@ function About() {
   return (
     <Shell title="About ODD-Vantage" subtitle="Premium sports intelligence">
       <div className="mx-auto max-w-2xl space-y-8">
+        <ParentBrandHero />
         <ScrollReveal>
           <section className="glass rounded-2xl p-5 bg-[var(--ms-color-bg)] border border-[var(--ms-color-border)]/40">
             <BrandLockup className="mb-4 w-28" />
@@ -80,6 +81,7 @@ function About() {
             FAQ
           </Link>
         </div>
+        <ParentBrandFooter />
       </div>
     </Shell>
   );

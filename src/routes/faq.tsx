@@ -1,6 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { Shell } from "@/components/shell";
 import { ScrollReveal } from "@/components/scroll-reveal";
+import { ParentBrandFooter, ParentBrandHero } from "@/components/logo";
 
 export const Route = createFileRoute("/faq")({
   component: Faq,
@@ -10,6 +11,7 @@ function Faq() {
   return (
     <Shell title="FAQ" subtitle="ODD-Vantage">
       <div className="mx-auto max-w-2xl space-y-8">
+        <ParentBrandHero />
         <ScrollReveal>
           <section className="glass rounded-2xl p-5 bg-[var(--ms-color-bg)] border border-[var(--ms-color-border)]/40">
             <h2 className="font-semibold tracking-[-0.02em] text-[var(--ms-color-fg)] mb-4">General</h2>
@@ -71,6 +73,7 @@ function Faq() {
             Terms
           </Link>
         </div>
+        <ParentBrandFooter />
       </div>
     </Shell>
   );

@@ -14,7 +14,7 @@ import {
   X,
 } from "lucide-react";
 import { type CSSProperties, type PointerEvent as ReactPointerEvent, useEffect, useRef, useState } from "react";
-import { Wordmark } from "@/components/logo";
+import { ApolloLogo, ParentBrandPill, Wordmark } from "@/components/logo";
 import { ThemeIconButton } from "@/components/theme-toggle";
 import { ScrollReveal } from "@/components/scroll-reveal";
 import { SplashGate } from "@/components/splash-gate";
@@ -285,6 +285,9 @@ function Landing() {
           </div>
 
           <div className="hero-content relative z-10 mx-auto max-w-3xl text-center">
+            <div className="hero-in mb-5 flex justify-center" style={{ animationDelay: "40ms" }}>
+              <ParentBrandPill />
+            </div>
             <p className="hero-in inline-flex items-center gap-2 rounded-full border border-border bg-surface/60 px-3 py-1 font-mono text-[0.68rem] uppercase tracking-[0.18em] text-primary">
               <span className="live-dot size-1.5 rounded-full bg-primary" />
               Model probability · Market price
@@ -469,6 +472,12 @@ function Landing() {
             <p className="mt-3 max-w-xs text-xs leading-relaxed text-muted-foreground">
               Model probabilities, market comparison and research for people who want the reasoning, not a tip.
             </p>
+            <div className="mt-4 flex items-center gap-2.5">
+              <ApolloLogo className="h-5 w-auto opacity-90" />
+              <span className="font-mono text-[0.54rem] uppercase tracking-[0.18em] text-muted-foreground">
+                An ApolloT3ch Inc. company
+              </span>
+            </div>
           </div>
           <FooterCol title="Product" links={[{ to: "/home", label: "Home" }, { to: "/predictions", label: "Predictions" }, { to: "/news", label: "News" }, { to: "/live", label: "Live" }]} />
           <FooterCol title="Company" links={[{ to: "/about", label: "About" }, { to: "/how-to-use", label: "Guide" }, { to: "/support", label: "Support" }, { to: "/status", label: "Status" }]} />

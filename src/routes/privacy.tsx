@@ -2,6 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { Shell } from "@/components/shell";
 import { ScrollReveal } from "@/components/scroll-reveal";
 import { Panel, Section } from "@/components/app-ui";
+import { ParentBrandFooter, ParentBrandHero } from "@/components/logo";
 
 export const Route = createFileRoute("/privacy")({
   component: Privacy,
@@ -10,6 +11,7 @@ export const Route = createFileRoute("/privacy")({
 function Privacy() {
   return (
     <Shell title="Privacy Policy" subtitle="Legal">
+      <ParentBrandHero className="mb-6" />
       <Panel className="p-5 bg-[var(--ms-color-bg)] border-b border-[var(--ms-color-border)]/40">
         <p className="text-sm leading-relaxed text-[var(--ms-color-fg-muted)]">
           ODD-Vantage respects your privacy. This page describes how we handle data and user information across the platform.
@@ -40,6 +42,7 @@ function Privacy() {
           Questions about this privacy policy? <Link to="/contact" className="text-[var(--ms-color-accent)] hover:underline">Contact us</Link>.
         </p>
       </Panel>
+      <ParentBrandFooter className="mt-6" />
     </Shell>
   );
 }
