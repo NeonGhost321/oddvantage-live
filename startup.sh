@@ -10,7 +10,7 @@ fi
 # On this Android/arm64 sandbox, `vite dev` crashes with SIGSEGV
 # (esbuild native binary incompatibility). Instead, build once and
 # serve the built output with a small static HTTP server on 0.0.0.0:8080.
-node scripts/with-app-env.mjs node node_modules/vite/bin/vite.js build > odd-dev.log 2>&1
+PAGES_BASE=/ node scripts/build-pages.mjs > odd-dev.log 2>&1
 
 # Start the static server in the background, detached so startup.sh returns fast.
 nohup node serve-static.mjs > odd-dev.log 2>&1 &
