@@ -2,9 +2,7 @@ import { useRouterState } from "@tanstack/react-router";
 import { useLayoutEffect, useState } from "react";
 import { BrandLockup } from "@/components/logo";
 
-/** Minimal splash-matched load sheet on route changes — never on the
- *  opening splash (/) or the landing page, where it would immediately
- *  replay after the splash gate. */
+/** Minimal splash-matched load sheet on every route except the opening splash. */
 export function PageLoad() {
   const pathname = useRouterState({ select: (s) => s.location.pathname });
   const [on, setOn] = useState(false);
@@ -12,8 +10,7 @@ export function PageLoad() {
   const [gone, setGone] = useState(true);
 
   useLayoutEffect(() => {
-    // Splash/cinematic routes handle their own intro; skip the load sheet.
-    if (pathname === "/" || pathname === "/landing" || pathname === "/welcome") {
+    if (pathname === "/") {
       setOn(false);
       setGone(true);
       return;
@@ -29,17 +26,17 @@ export function PageLoad() {
       const cap = finished ? 100 : 90;
       value = Math.min(cap, value + Math.max(0.8, (cap - value) * 0.14));
       setProgress(value);
-    }, 80);
+    }, 50);
 
     const finish = () => {
       finished = true;
       value = 100;
       setProgress(100);
-      window.setTimeout(() => setOn(false), 140);
-      window.setTimeout(() => setGone(true), 420);
+      window.setTimeout(() => setOn(false), 240);
+      window.setTimeout(() => setGone(true), 640);
     };
 
-    const min = window.setTimeout(finish, 240);
+    const min = window.setTimeout(finish, 620);
     return () => {
       window.clearInterval(tick);
       window.clearTimeout(min);
@@ -61,7 +58,7 @@ export function PageLoad() {
       <span className="load-core">
         <span className="load-mark">
           <span className="load-ring" aria-hidden />
-          <BrandLockup className="w-[7.8rem]" />
+          <BrandLockup className="w-[6.5rem]" />
         </span>
         <span className="load-track" aria-hidden>
           <span className="load-fill" />

@@ -1,8 +1,6 @@
 import { Link } from "@tanstack/react-router";
-import { Clock, CloudSun, MapPin, User, X } from "lucide-react";
+import { Clock, MapPin, User, X } from "lucide-react";
 import { TeamCrest } from "@/components/match/crest";
-import { IntelGrid } from "@/components/match/intel";
-import { weatherFor } from "@/lib/match-detail";
 import { StandingsTable, tablePositions } from "@/components/match/standings-table";
 import {
   h2hFor,
@@ -81,7 +79,6 @@ function WinPoll({ event }: { event: Fixture }) {
 
 function Facts({ event }: { event: Fixture }) {
   const meta = matchMeta(event);
-  const weather = weatherFor(event);
   const rows = [
     {
       icon: Clock,
@@ -90,11 +87,6 @@ function Facts({ event }: { event: Fixture }) {
     },
     { icon: User, label: "Referee", value: meta.referee },
     { icon: MapPin, label: "Venue", value: meta.venue },
-    {
-      icon: CloudSun,
-      label: "Conditions",
-      value: `${weather.condition} · ${weather.tempC}°C${weather.windKph ? ` · ${weather.windKph} km/h` : ""}`,
-    },
   ];
   return (
     <Card>
@@ -254,7 +246,6 @@ export function InfoTab({ event }: { event: Fixture }) {
       <WinPoll event={event} />
       <Facts event={event} />
       <VoltRead event={event} />
-      <IntelGrid event={event} />
       <TableSnippet event={event} />
       <LastMeetings event={event} />
     </div>

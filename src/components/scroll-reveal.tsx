@@ -19,8 +19,17 @@ export function ScrollReveal({
     const root = el.closest(".story-scroll");
     let last = root instanceof HTMLElement ? root.scrollTop : window.scrollY;
 
-    // Direction (--rise) is derived in the IO callback from successive
-    // intersection events — no per-instance scroll listener.
+    const track = () => {
+      const y = root instanceof HTMLElement ? root.scrollTop : window.scrollY;
+      if (!el.classList.contains("is-in")) {
+        el.style.setProperty("--rise", y < last ? "-32px" : "32px");
+      }
+      last = y;
+    };
+
+    const scroller = root instanceof HTMLElement ? root : window;
+    scroller.addEventListener("scroll", track, { passive: true });
+
     const io = new IntersectionObserver(
       ([entry]) => {
         const y = root instanceof HTMLElement ? root.scrollTop : window.scrollY;
@@ -35,6 +44,7 @@ export function ScrollReveal({
     io.observe(el);
     return () => {
       io.disconnect();
+      scroller.removeEventListener("scroll", track);
     };
   }, []);
 

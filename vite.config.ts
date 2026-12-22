@@ -187,7 +187,6 @@ export default defineConfig(({ command, isPreview }) => ({
               { path: "/feed" },
               { path: "/home" },
               { path: "/landing" },
-              { path: "/redesign" },
               { path: "/research" },
             ],
             // Android/Termux reports an empty CPU list, which makes the

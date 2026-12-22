@@ -11,14 +11,9 @@ import {
   TrendingUp,
   Zap,
 } from "lucide-react";
-import { useState } from "react";
 import { Shell } from "@/components/shell";
-import { BrandLockup } from "@/components/logo";
 import { ScrollReveal } from "@/components/scroll-reveal";
 import { SplashGate } from "@/components/splash-gate";
-import { DisclaimerGate } from "@/components/disclaimer-gate";
-import { Onboarding } from "@/components/onboarding";
-import { useAccounts, useSessionUser } from "@/lib/accounts";
 import { Chip, DemoTag, Panel, Section, Stat, TierBadge } from "@/components/app-ui";
 import { edgeOf, NEWS, pct, upcomingWindow } from "@/lib/board";
 import { usePrefs } from "@/lib/prefs";
@@ -45,35 +40,14 @@ function Home() {
   const board = upcomingWindow();
   const live = board.filter((f) => f.status === "live");
   const topEdges = [...board].sort((a, b) => edgeOf(b.model, b.odds) - edgeOf(a.model, a.odds)).slice(0, 3);
-  const sessionUser = useSessionUser();
-  const completeOnboarding = useAccounts((s) => s.completeOnboarding);
-  const [onboardingDone, setOnboardingDone] = useState(false);
-  const showOnboarding = Boolean(sessionUser && !sessionUser.onboarded && !onboardingDone);
 
   return (
     <>
       <SplashGate />
-      <DisclaimerGate />
-      {showOnboarding && sessionUser && (
-        <Onboarding
-          name={sessionUser.name}
-          onDone={(data) => {
-            completeOnboarding(data);
-            if (data.sport) {
-              const has = usePrefs.getState().sports.includes(data.sport);
-              if (!has) usePrefs.getState().toggleSport(data.sport);
-            }
-            setOnboardingDone(true);
-          }}
-        />
-      )}
     <Shell title="Today's desk" subtitle="Model vs market" wide>
       <ScrollReveal>
       <section className="glass relative overflow-hidden rounded-2xl p-4">
         <div className="pointer-events-none absolute -top-16 -right-10 size-48 rounded-full bg-primary/15 blur-3xl" aria-hidden />
-        {sessionUser && (
-          <BrandLockup className="home-hero-logo relative z-[1] mb-4" />
-        )}
         <div className="relative flex flex-wrap items-start justify-between gap-3">
           <div>
             <p className="font-mono text-[0.62rem] uppercase tracking-[0.18em] text-primary">

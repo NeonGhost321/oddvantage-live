@@ -21,9 +21,7 @@ import { Route as BrowseRouteImport } from './routes/browse'
 import { Route as BrowserRouteImport } from './routes/browser'
 import { Route as CaptureRouteImport } from './routes/capture'
 import { Route as CashbackRouteImport } from './routes/cashback'
-import { Route as ContactRouteImport } from './routes/contact'
 import { Route as DisclaimerRouteImport } from './routes/disclaimer'
-import { Route as FaqRouteImport } from './routes/faq'
 import { Route as FeedRouteImport } from './routes/feed'
 import { Route as HistoryRouteImport } from './routes/history'
 import { Route as HomeRouteImport } from './routes/home'
@@ -40,7 +38,6 @@ import { Route as PredictionsRouteImport } from './routes/predictions'
 import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as ProfileRouteImport } from './routes/profile'
 import { Route as ProgressionRouteImport } from './routes/progression'
-import { Route as RedesignRouteImport } from './routes/redesign'
 import { Route as ResearchRouteImport } from './routes/research'
 import { Route as SelectionsRouteImport } from './routes/selections'
 import { Route as SlipRouteImport } from './routes/slip'
@@ -50,7 +47,6 @@ import { Route as TermsRouteImport } from './routes/terms'
 import { Route as VipRouteImport } from './routes/vip'
 import { Route as VoltDeskRouteImport } from './routes/volt-desk'
 import { Route as WeatherRouteImport } from './routes/weather'
-import { Route as WelcomeRouteImport } from './routes/welcome'
 import { Route as MatchEventIdRouteImport } from './routes/match.$eventId'
 
 const IndexRoute = IndexRouteImport.update({
@@ -113,19 +109,9 @@ const CashbackRoute = CashbackRouteImport.update({
   path: '/cashback',
   getParentRoute: () => rootRouteImport,
 } as any)
-const ContactRoute = ContactRouteImport.update({
-  id: '/contact',
-  path: '/contact',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const DisclaimerRoute = DisclaimerRouteImport.update({
   id: '/disclaimer',
   path: '/disclaimer',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const FaqRoute = FaqRouteImport.update({
-  id: '/faq',
-  path: '/faq',
   getParentRoute: () => rootRouteImport,
 } as any)
 const FeedRoute = FeedRouteImport.update({
@@ -208,11 +194,6 @@ const ProgressionRoute = ProgressionRouteImport.update({
   path: '/progression',
   getParentRoute: () => rootRouteImport,
 } as any)
-const RedesignRoute = RedesignRouteImport.update({
-  id: '/redesign',
-  path: '/redesign',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const ResearchRoute = ResearchRouteImport.update({
   id: '/research',
   path: '/research',
@@ -258,11 +239,6 @@ const WeatherRoute = WeatherRouteImport.update({
   path: '/weather',
   getParentRoute: () => rootRouteImport,
 } as any)
-const WelcomeRoute = WelcomeRouteImport.update({
-  id: '/welcome',
-  path: '/welcome',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const MatchEventIdRoute = MatchEventIdRouteImport.update({
   id: '/match/$eventId',
   path: '/match/$eventId',
@@ -282,9 +258,7 @@ export interface FileRoutesByFullPath {
   '/browser': typeof BrowserRoute
   '/capture': typeof CaptureRoute
   '/cashback': typeof CashbackRoute
-  '/contact': typeof ContactRoute
   '/disclaimer': typeof DisclaimerRoute
-  '/faq': typeof FaqRoute
   '/feed': typeof FeedRoute
   '/history': typeof HistoryRoute
   '/home': typeof HomeRoute
@@ -301,7 +275,6 @@ export interface FileRoutesByFullPath {
   '/privacy': typeof PrivacyRoute
   '/profile': typeof ProfileRoute
   '/progression': typeof ProgressionRoute
-  '/redesign': typeof RedesignRoute
   '/research': typeof ResearchRoute
   '/selections': typeof SelectionsRoute
   '/slip': typeof SlipRoute
@@ -311,7 +284,6 @@ export interface FileRoutesByFullPath {
   '/vip': typeof VipRoute
   '/volt-desk': typeof VoltDeskRoute
   '/weather': typeof WeatherRoute
-  '/welcome': typeof WelcomeRoute
   '/match/$eventId': typeof MatchEventIdRoute
 }
 export interface FileRoutesByTo {
@@ -327,9 +299,7 @@ export interface FileRoutesByTo {
   '/browser': typeof BrowserRoute
   '/capture': typeof CaptureRoute
   '/cashback': typeof CashbackRoute
-  '/contact': typeof ContactRoute
   '/disclaimer': typeof DisclaimerRoute
-  '/faq': typeof FaqRoute
   '/feed': typeof FeedRoute
   '/history': typeof HistoryRoute
   '/home': typeof HomeRoute
@@ -346,7 +316,6 @@ export interface FileRoutesByTo {
   '/privacy': typeof PrivacyRoute
   '/profile': typeof ProfileRoute
   '/progression': typeof ProgressionRoute
-  '/redesign': typeof RedesignRoute
   '/research': typeof ResearchRoute
   '/selections': typeof SelectionsRoute
   '/slip': typeof SlipRoute
@@ -356,7 +325,6 @@ export interface FileRoutesByTo {
   '/vip': typeof VipRoute
   '/volt-desk': typeof VoltDeskRoute
   '/weather': typeof WeatherRoute
-  '/welcome': typeof WelcomeRoute
   '/match/$eventId': typeof MatchEventIdRoute
 }
 export interface FileRoutesById {
@@ -373,9 +341,7 @@ export interface FileRoutesById {
   '/browser': typeof BrowserRoute
   '/capture': typeof CaptureRoute
   '/cashback': typeof CashbackRoute
-  '/contact': typeof ContactRoute
   '/disclaimer': typeof DisclaimerRoute
-  '/faq': typeof FaqRoute
   '/feed': typeof FeedRoute
   '/history': typeof HistoryRoute
   '/home': typeof HomeRoute
@@ -392,7 +358,6 @@ export interface FileRoutesById {
   '/privacy': typeof PrivacyRoute
   '/profile': typeof ProfileRoute
   '/progression': typeof ProgressionRoute
-  '/redesign': typeof RedesignRoute
   '/research': typeof ResearchRoute
   '/selections': typeof SelectionsRoute
   '/slip': typeof SlipRoute
@@ -402,7 +367,6 @@ export interface FileRoutesById {
   '/vip': typeof VipRoute
   '/volt-desk': typeof VoltDeskRoute
   '/weather': typeof WeatherRoute
-  '/welcome': typeof WelcomeRoute
   '/match/$eventId': typeof MatchEventIdRoute
 }
 export interface FileRouteTypes {
@@ -420,9 +384,7 @@ export interface FileRouteTypes {
     | '/browser'
     | '/capture'
     | '/cashback'
-    | '/contact'
     | '/disclaimer'
-    | '/faq'
     | '/feed'
     | '/history'
     | '/home'
@@ -439,7 +401,6 @@ export interface FileRouteTypes {
     | '/privacy'
     | '/profile'
     | '/progression'
-    | '/redesign'
     | '/research'
     | '/selections'
     | '/slip'
@@ -449,7 +410,6 @@ export interface FileRouteTypes {
     | '/vip'
     | '/volt-desk'
     | '/weather'
-    | '/welcome'
     | '/match/$eventId'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -465,9 +425,7 @@ export interface FileRouteTypes {
     | '/browser'
     | '/capture'
     | '/cashback'
-    | '/contact'
     | '/disclaimer'
-    | '/faq'
     | '/feed'
     | '/history'
     | '/home'
@@ -484,7 +442,6 @@ export interface FileRouteTypes {
     | '/privacy'
     | '/profile'
     | '/progression'
-    | '/redesign'
     | '/research'
     | '/selections'
     | '/slip'
@@ -494,7 +451,6 @@ export interface FileRouteTypes {
     | '/vip'
     | '/volt-desk'
     | '/weather'
-    | '/welcome'
     | '/match/$eventId'
   id:
     | '__root__'
@@ -510,9 +466,7 @@ export interface FileRouteTypes {
     | '/browser'
     | '/capture'
     | '/cashback'
-    | '/contact'
     | '/disclaimer'
-    | '/faq'
     | '/feed'
     | '/history'
     | '/home'
@@ -529,7 +483,6 @@ export interface FileRouteTypes {
     | '/privacy'
     | '/profile'
     | '/progression'
-    | '/redesign'
     | '/research'
     | '/selections'
     | '/slip'
@@ -539,7 +492,6 @@ export interface FileRouteTypes {
     | '/vip'
     | '/volt-desk'
     | '/weather'
-    | '/welcome'
     | '/match/$eventId'
   fileRoutesById: FileRoutesById
 }
@@ -556,9 +508,7 @@ export interface RootRouteChildren {
   BrowserRoute: typeof BrowserRoute
   CaptureRoute: typeof CaptureRoute
   CashbackRoute: typeof CashbackRoute
-  ContactRoute: typeof ContactRoute
   DisclaimerRoute: typeof DisclaimerRoute
-  FaqRoute: typeof FaqRoute
   FeedRoute: typeof FeedRoute
   HistoryRoute: typeof HistoryRoute
   HomeRoute: typeof HomeRoute
@@ -575,7 +525,6 @@ export interface RootRouteChildren {
   PrivacyRoute: typeof PrivacyRoute
   ProfileRoute: typeof ProfileRoute
   ProgressionRoute: typeof ProgressionRoute
-  RedesignRoute: typeof RedesignRoute
   ResearchRoute: typeof ResearchRoute
   SelectionsRoute: typeof SelectionsRoute
   SlipRoute: typeof SlipRoute
@@ -585,7 +534,6 @@ export interface RootRouteChildren {
   VipRoute: typeof VipRoute
   VoltDeskRoute: typeof VoltDeskRoute
   WeatherRoute: typeof WeatherRoute
-  WelcomeRoute: typeof WelcomeRoute
   MatchEventIdRoute: typeof MatchEventIdRoute
 }
 
@@ -675,25 +623,11 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof CashbackRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/contact': {
-      id: '/contact'
-      path: '/contact'
-      fullPath: '/contact'
-      preLoaderRoute: typeof ContactRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/disclaimer': {
       id: '/disclaimer'
       path: '/disclaimer'
       fullPath: '/disclaimer'
       preLoaderRoute: typeof DisclaimerRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/faq': {
-      id: '/faq'
-      path: '/faq'
-      fullPath: '/faq'
-      preLoaderRoute: typeof FaqRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/feed': {
@@ -808,13 +742,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ProgressionRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/redesign': {
-      id: '/redesign'
-      path: '/redesign'
-      fullPath: '/redesign'
-      preLoaderRoute: typeof RedesignRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/research': {
       id: '/research'
       path: '/research'
@@ -878,13 +805,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof WeatherRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/welcome': {
-      id: '/welcome'
-      path: '/welcome'
-      fullPath: '/welcome'
-      preLoaderRoute: typeof WelcomeRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/match/$eventId': {
       id: '/match/$eventId'
       path: '/match/$eventId'
@@ -908,9 +828,7 @@ const rootRouteChildren: RootRouteChildren = {
   BrowserRoute: BrowserRoute,
   CaptureRoute: CaptureRoute,
   CashbackRoute: CashbackRoute,
-  ContactRoute: ContactRoute,
   DisclaimerRoute: DisclaimerRoute,
-  FaqRoute: FaqRoute,
   FeedRoute: FeedRoute,
   HistoryRoute: HistoryRoute,
   HomeRoute: HomeRoute,
@@ -927,7 +845,6 @@ const rootRouteChildren: RootRouteChildren = {
   PrivacyRoute: PrivacyRoute,
   ProfileRoute: ProfileRoute,
   ProgressionRoute: ProgressionRoute,
-  RedesignRoute: RedesignRoute,
   ResearchRoute: ResearchRoute,
   SelectionsRoute: SelectionsRoute,
   SlipRoute: SlipRoute,
@@ -937,7 +854,6 @@ const rootRouteChildren: RootRouteChildren = {
   VipRoute: VipRoute,
   VoltDeskRoute: VoltDeskRoute,
   WeatherRoute: WeatherRoute,
-  WelcomeRoute: WelcomeRoute,
   MatchEventIdRoute: MatchEventIdRoute,
 }
 export const routeTree = rootRouteImport
