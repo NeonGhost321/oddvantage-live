@@ -18,7 +18,7 @@ export function BrandLockup({ className }: { className?: string }) {
 export function Wordmark({ to = "/landing", className }: { to?: string; className?: string }) {
   return (
     <Link to={to} className={cn("press inline-flex", className)} aria-label="ODD-Vantage home">
-      <BrandLockup className="w-[2.97rem]" />
+      <BrandLockup className="w-[clamp(2.35rem,10vw,2.97rem)]" />
     </Link>
   );
 }

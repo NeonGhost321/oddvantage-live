@@ -32,11 +32,11 @@ export function PageLoad() {
       finished = true;
       value = 100;
       setProgress(100);
-      window.setTimeout(() => setOn(false), 240);
-      window.setTimeout(() => setGone(true), 640);
+      window.setTimeout(() => setOn(false), 140);
+      window.setTimeout(() => setGone(true), 420);
     };
 
-    const min = window.setTimeout(finish, 620);
+    const min = window.setTimeout(finish, 240);
     return () => {
       window.clearInterval(tick);
       window.clearTimeout(min);
@@ -58,7 +58,7 @@ export function PageLoad() {
       <span className="load-core">
         <span className="load-mark">
           <span className="load-ring" aria-hidden />
-          <BrandLockup className="w-[6.5rem]" />
+          <BrandLockup className="w-[clamp(5rem,30vw,6.5rem)]" />
         </span>
         <span className="load-track" aria-hidden>
           <span className="load-fill" />

@@ -29,9 +29,67 @@
   --radius-2xl: 1.25rem;
 }
 
+/* MotionSites responsiveness tokens (from the last MotionSites build:
+   spacing/type/motion scales used by the responsive layers below). */
+@theme {
+  --ms-font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --ms-font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+
+  --ms-color-bg: #0b0b0c;
+  --ms-color-bg-elevated: #121214;
+  --ms-color-bg-subtle: #1a1a1e;
+  --ms-color-fg: #ffffff;
+  --ms-color-fg-muted: #a1a1aa;
+  --ms-color-fg-subtle: #71717a;
+  --ms-color-border: #27272a;
+  --ms-color-border-muted: #3f3f46;
+  --ms-color-border-strong: #52525b;
+  --ms-color-accent: #8b5cf6;
+  --ms-color-accent-fg: #ffffff;
+  --ms-color-focus-ring: #8b5cf6;
+
+  --ms-radius-xs: 2px;
+  --ms-radius-sm: 4px;
+  --ms-radius-md: 6px;
+  --ms-radius-lg: 8px;
+  --ms-radius-xl: 12px;
+  --ms-radius-2xl: 16px;
+
+  --ms-space-1: 0.25rem;
+  --ms-space-2: 0.5rem;
+  --ms-space-3: 0.75rem;
+  --ms-space-4: 1rem;
+  --ms-space-5: 1.25rem;
+  --ms-space-6: 1.5rem;
+  --ms-space-8: 2rem;
+  --ms-space-10: 2.5rem;
+
+  --ms-text-xs: 0.75rem;
+  --ms-text-sm: 0.875rem;
+  --ms-text-base: 1rem;
+  --ms-text-lg: 1.125rem;
+  --ms-text-xl: 1.25rem;
+  --ms-text-2xl: 1.5rem;
+  --ms-text-3xl: 1.875rem;
+  --ms-text-4xl: 2.25rem;
+
+  --ms-leading-tight: 1.25;
+  --ms-leading-normal: 1.5;
+  --ms-tracking-tight: -0.02em;
+  --ms-tracking-display: -0.03em;
+
+  --ms-motion-quick: 150ms;
+  --ms-motion-fast: 250ms;
+  --ms-motion-slow: 400ms;
+  --ms-ease-smooth-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ms-ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+}
+
 @layer base {
   html {
     scroll-behavior: smooth;
+    overscroll-behavior-y: none;
+    scroll-padding-top: 4.5rem;
     background: var(--color-splash);
     font-size: clamp(11.25px, calc(100vw / 29.33), 19.5px);
   }
@@ -140,7 +198,7 @@
 .reveal {
   opacity: 0;
   transform: translateY(18px);
-  animation: odd-rise 0.7s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  animation: odd-rise 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 @keyframes odd-rise {
   to { opacity: 1; transform: none; }
@@ -483,20 +541,19 @@
 }
 .page-in-forward,
 .page-in-back {
-  animation-duration: 0.55s;
-  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  animation-duration: 0.28s;
+  animation-timing-function: var(--ms-ease-smooth-out);
   animation-fill-mode: both;
-  animation-delay: 0.5s;
   will-change: transform, opacity;
 }
 .page-in-forward { animation-name: page-in-forward; }
 .page-in-back { animation-name: page-in-back; }
 @keyframes page-in-forward {
-  from { opacity: 0; transform: scale(0.965) translateY(10px); }
+  from { opacity: 0; transform: translateY(8px); }
   to { opacity: 1; transform: none; }
 }
 @keyframes page-in-back {
-  from { opacity: 0; transform: scale(1.045); }
+  from { opacity: 0; transform: translateY(-6px); }
   to { opacity: 1; transform: none; }
 }
 
@@ -523,9 +580,9 @@
   transform: translateY(var(--rise)) scale(0.985);
   filter: blur(8px);
   transition:
-    opacity 0.7s ease,
-    transform 0.95s cubic-bezier(0.22, 1, 0.36, 1),
-    filter 0.7s ease;
+    opacity 0.45s ease,
+    transform 0.6s var(--ms-ease-smooth-out),
+    filter 0.45s ease;
 }
 .beat.is-in {
   opacity: 1;
@@ -848,6 +905,18 @@
   .chat-screen.is-full .chat-prompts {
     grid-column: 1 / -1;
   }
+}
+/* MotionSites responsive layers, adapted to this build's classes:
+   short landscape screens and narrow phones. */
+@media (max-height: 500px) {
+  .chat-screen { width: min(96vw, 36rem); height: min(92dvh, 36rem); }
+  .dock { height: 3.2rem; bottom: calc(0.5rem + env(safe-area-inset-bottom)); }
+}
+@media (min-aspect-ratio: 16/10) {
+  .dock { width: min(92vw, 24rem); }
+}
+@media (max-width: 380px) {
+  .chat-screen { width: calc(100vw - var(--ms-space-6)); }
 }
 .chat-chip {
   border-radius: 0.9rem;

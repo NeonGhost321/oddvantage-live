@@ -52,7 +52,7 @@ function Splash() {
       <span className="cine-streak s3" aria-hidden />
       <span className="cine-ring" aria-hidden />
       <span className="cine-mark">
-        <BrandLockup className="w-[7.7rem] sm:w-[9.9rem]" />
+        <BrandLockup className="w-[clamp(6.5rem,34vw,9.9rem)]" />
       </span>
       <span className="cine-kicker">Sports intelligence</span>
       <span className="cine-sub">Model · Market · Match</span>
