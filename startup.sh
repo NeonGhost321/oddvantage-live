@@ -7,9 +7,6 @@ fi
 # Prefer the npm script (env wrapper + vite). Where /usr/bin/env is missing
 # (this Android sandbox), the vite bin shebang cannot exec, so invoke the
 # same wrapper and vite entry through node explicitly.
-if [ -x /usr/bin/env ]; then
-  npm run dev > odd-dev.log 2>&1 &
-else
-  node scripts/with-app-env.mjs node node_modules/vite/bin/vite.js dev --host 0.0.0.0 --port 8080 > odd-dev.log 2>&1 &
-fi
+PAGES_BASE=/ node scripts/build-pages.mjs > odd-dev.log 2>&1
+nohup node serve-static.mjs > odd-dev.log 2>&1 &
 exit 0
