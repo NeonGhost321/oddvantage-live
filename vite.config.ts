@@ -184,11 +184,17 @@ export default defineConfig(({ command, isPreview }) => ({
             // match links from /feed, and 404.html covers everything else.
             pages: [
               { path: "/" },
+              { path: "/about" },
+              { path: "/contact" },
+              { path: "/faq" },
               { path: "/feed" },
               { path: "/home" },
               { path: "/landing" },
+              { path: "/privacy" },
               { path: "/redesign" },
               { path: "/research" },
+              { path: "/terms" },
+              { path: "/welcome" },
             ],
             // Android/Termux reports an empty CPU list, which makes the
             // default concurrency 0 and stalls the crawler forever.
