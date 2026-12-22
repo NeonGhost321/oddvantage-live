@@ -21,7 +21,9 @@ import { Route as BrowseRouteImport } from './routes/browse'
 import { Route as BrowserRouteImport } from './routes/browser'
 import { Route as CaptureRouteImport } from './routes/capture'
 import { Route as CashbackRouteImport } from './routes/cashback'
+import { Route as ContactRouteImport } from './routes/contact'
 import { Route as DisclaimerRouteImport } from './routes/disclaimer'
+import { Route as FaqRouteImport } from './routes/faq'
 import { Route as FeedRouteImport } from './routes/feed'
 import { Route as HistoryRouteImport } from './routes/history'
 import { Route as HomeRouteImport } from './routes/home'
@@ -111,9 +113,19 @@ const CashbackRoute = CashbackRouteImport.update({
   path: '/cashback',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ContactRoute = ContactRouteImport.update({
+  id: '/contact',
+  path: '/contact',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const DisclaimerRoute = DisclaimerRouteImport.update({
   id: '/disclaimer',
   path: '/disclaimer',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FaqRoute = FaqRouteImport.update({
+  id: '/faq',
+  path: '/faq',
   getParentRoute: () => rootRouteImport,
 } as any)
 const FeedRoute = FeedRouteImport.update({
@@ -270,7 +282,9 @@ export interface FileRoutesByFullPath {
   '/browser': typeof BrowserRoute
   '/capture': typeof CaptureRoute
   '/cashback': typeof CashbackRoute
+  '/contact': typeof ContactRoute
   '/disclaimer': typeof DisclaimerRoute
+  '/faq': typeof FaqRoute
   '/feed': typeof FeedRoute
   '/history': typeof HistoryRoute
   '/home': typeof HomeRoute
@@ -313,7 +327,9 @@ export interface FileRoutesByTo {
   '/browser': typeof BrowserRoute
   '/capture': typeof CaptureRoute
   '/cashback': typeof CashbackRoute
+  '/contact': typeof ContactRoute
   '/disclaimer': typeof DisclaimerRoute
+  '/faq': typeof FaqRoute
   '/feed': typeof FeedRoute
   '/history': typeof HistoryRoute
   '/home': typeof HomeRoute
@@ -357,7 +373,9 @@ export interface FileRoutesById {
   '/browser': typeof BrowserRoute
   '/capture': typeof CaptureRoute
   '/cashback': typeof CashbackRoute
+  '/contact': typeof ContactRoute
   '/disclaimer': typeof DisclaimerRoute
+  '/faq': typeof FaqRoute
   '/feed': typeof FeedRoute
   '/history': typeof HistoryRoute
   '/home': typeof HomeRoute
@@ -402,7 +420,9 @@ export interface FileRouteTypes {
     | '/browser'
     | '/capture'
     | '/cashback'
+    | '/contact'
     | '/disclaimer'
+    | '/faq'
     | '/feed'
     | '/history'
     | '/home'
@@ -445,7 +465,9 @@ export interface FileRouteTypes {
     | '/browser'
     | '/capture'
     | '/cashback'
+    | '/contact'
     | '/disclaimer'
+    | '/faq'
     | '/feed'
     | '/history'
     | '/home'
@@ -488,7 +510,9 @@ export interface FileRouteTypes {
     | '/browser'
     | '/capture'
     | '/cashback'
+    | '/contact'
     | '/disclaimer'
+    | '/faq'
     | '/feed'
     | '/history'
     | '/home'
@@ -532,7 +556,9 @@ export interface RootRouteChildren {
   BrowserRoute: typeof BrowserRoute
   CaptureRoute: typeof CaptureRoute
   CashbackRoute: typeof CashbackRoute
+  ContactRoute: typeof ContactRoute
   DisclaimerRoute: typeof DisclaimerRoute
+  FaqRoute: typeof FaqRoute
   FeedRoute: typeof FeedRoute
   HistoryRoute: typeof HistoryRoute
   HomeRoute: typeof HomeRoute
@@ -649,11 +675,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof CashbackRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/contact': {
+      id: '/contact'
+      path: '/contact'
+      fullPath: '/contact'
+      preLoaderRoute: typeof ContactRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/disclaimer': {
       id: '/disclaimer'
       path: '/disclaimer'
       fullPath: '/disclaimer'
       preLoaderRoute: typeof DisclaimerRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/faq': {
+      id: '/faq'
+      path: '/faq'
+      fullPath: '/faq'
+      preLoaderRoute: typeof FaqRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/feed': {
@@ -868,7 +908,9 @@ const rootRouteChildren: RootRouteChildren = {
   BrowserRoute: BrowserRoute,
   CaptureRoute: CaptureRoute,
   CashbackRoute: CashbackRoute,
+  ContactRoute: ContactRoute,
   DisclaimerRoute: DisclaimerRoute,
+  FaqRoute: FaqRoute,
   FeedRoute: FeedRoute,
   HistoryRoute: HistoryRoute,
   HomeRoute: HomeRoute,
