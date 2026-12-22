@@ -8,7 +8,6 @@
 
 import { useEffect, useRef, useState, useCallback } from "react";
 import { Link } from "@tanstack/react-router";
-import { asset } from "@/lib/asset";
 
 /* ── Asset URLs (exact per spec) ───────────────────────────────────────── */
 const CLIP_A =
@@ -380,12 +379,6 @@ export function EmberBun() {
           <line x1="16" y1="16" x2="22" y2="22" stroke="currentColor" fill="none" />
         </svg>
       </nav>
-
-      {/* Parent-company credit (ApolloT3ch Inc.) */}
-      <div className="ember-parent-credit" aria-label="An ApolloT3ch Inc. company">
-        <img src={asset("apollot3ch-logo.png")} alt="" aria-hidden="true" />
-        <span>An ApolloT3ch Inc. company</span>
-      </div>
 
       {/* Chat button ── */}
       <button id="chat" className="ember-chat-btn" aria-label="Chat" style={{ position: "fixed", right: "26px", bottom: "calc(50vh - 392px)", width: "72px", height: "72px", borderRadius: "50%", backgroundColor: EMBER_MUS, border: "none", cursor: "pointer", zIndex: 21, display: "flex", alignItems: "center", justifyContent: "center" }}>

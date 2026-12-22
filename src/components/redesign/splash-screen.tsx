@@ -1,12 +1,10 @@
 /**
- * SplashScreen — MotionSites-inspired splash for ODD-Vantage.
- * Dark near-black stage with ApolloT3ch parent mark, animated mark reveal
- * and soft progress pulse. Uses tokenized colors, radius, and motion from
- * DESIGN.md.
+ * SplashScreen — MotionSites-inspired splash.
+ * Dark near-black stage with animated mark reveal and soft progress pulse.
+ * Uses tokenized colors, radius, and motion from DESIGN.md.
  */
 
 import { useEffect, useRef, useState } from "react";
-import { ApolloLogo } from "@/components/logo";
 
 export function SplashScreen({ onComplete }: { onComplete: () => void }) {
   const [revealed, setRevealed] = useState(false);
@@ -35,12 +33,6 @@ export function SplashScreen({ onComplete }: { onComplete: () => void }) {
       className="fixed inset-0 z-50 flex flex-col items-center justify-center bg-[var(--ms-color-bg)]"
       style={{ transition: "opacity 400ms cubic-bezier(0.22, 1, 0.36, 1)", opacity: revealed ? 0 : 1 }}
     >
-      {/* Parent company mark */}
-      <ApolloLogo
-        className="h-9 sm:h-11 w-auto mb-9 opacity-90"
-        alt="ApolloT3ch Inc."
-      />
-
       {/* Mark: concentric circles, single accent */}
       <div className="relative w-24 h-24 mb-8 opacity-90">
         <div
@@ -73,7 +65,7 @@ export function SplashScreen({ onComplete }: { onComplete: () => void }) {
           transition: "opacity 300ms ease-out",
         }}
       >
-        ODD-VANTAGE
+        MOTIONSITES
       </h1>
 
       {/* Subtitle */}
@@ -84,7 +76,7 @@ export function SplashScreen({ onComplete }: { onComplete: () => void }) {
           transition: "opacity 300ms ease-out 100ms",
         }}
       >
-        Sports intelligence · An ApolloT3ch Inc. company
+        Redesigned landing • smooth scroll story
       </p>
     </div>
   );

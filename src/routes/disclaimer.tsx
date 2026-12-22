@@ -1,6 +1,6 @@
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { useState } from "react";
-import { BrandLockup, ParentBrandHero } from "@/components/logo";
+import { BrandLockup } from "@/components/logo";
 import { usePrefs } from "@/lib/prefs";
 
 export const Route = createFileRoute("/disclaimer")({
@@ -24,7 +24,6 @@ function Disclaimer() {
     <main className="relative flex min-h-screen items-center justify-center bg-splash px-5 py-10 text-foreground">
       <div className="aurora pointer-events-none absolute inset-0 opacity-70" />
       <div className="relative mx-auto w-full max-w-lg">
-        <ParentBrandHero className="mb-6" />
         <BrandLockup className="mb-6 w-36" />
         <h1 className="font-display text-3xl font-semibold">Before you enter</h1>
         <ul className="mt-5 space-y-3 text-sm text-muted-foreground">

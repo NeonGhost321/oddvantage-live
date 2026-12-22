@@ -78,12 +78,14 @@ export function SplashScreen() {
       {/* ---- Act 1: ApolloT3ch.inc intro (fades to black by 3.7s) ---- */}
       <span className="apollo-intro" aria-hidden="true">
         <span className="apollo-mark">
-          <img
-            src={asset("apollot3ch-logo.png")}
-            alt=""
-            className="apollo-logo"
-            decoding="async"
-          />
+          <svg viewBox="0 0 64 64" className="apollo-orbit" aria-hidden="true">
+            <circle cx="32" cy="32" r="29" fill="none" stroke="currentColor" strokeWidth="1" opacity="0.45" />
+            <ellipse cx="32" cy="32" rx="29" ry="11" fill="none" stroke="currentColor" strokeWidth="1" opacity="0.7" transform="rotate(-24 32 32)" />
+            <path d="M32 16 L44 46 M32 16 L20 46 M25.5 37h13" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
+          </svg>
+          <span className="apollo-word">
+            ApolloT3ch<span className="apollo-inc">.inc</span>
+          </span>
           <span className="apollo-sub">presents</span>
         </span>
       </span>

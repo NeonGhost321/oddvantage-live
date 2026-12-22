@@ -1,7 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { Shell } from "@/components/shell";
 import { ScrollReveal } from "@/components/scroll-reveal";
-import { ParentBrandFooter, ParentBrandHero } from "@/components/logo";
 
 export const Route = createFileRoute("/contact")({
   component: Contact,
@@ -11,7 +10,6 @@ function Contact() {
   return (
     <Shell title="Contact" subtitle="Get in touch">
       <div className="mx-auto max-w-2xl space-y-8">
-        <ParentBrandHero />
         <ScrollReveal>
           <section className="glass rounded-2xl p-5 bg-[var(--ms-color-bg)] border border-[var(--ms-color-border)]/40">
             <h2 className="font-semibold tracking-[-0.02em] text-[var(--ms-color-fg)] mb-4">Get in touch</h2>
@@ -69,7 +67,6 @@ function Contact() {
             Terms
           </Link>
         </div>
-        <ParentBrandFooter />
       </div>
     </Shell>
   );

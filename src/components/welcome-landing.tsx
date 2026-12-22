@@ -1,7 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { SplashScreen, SPLASH_DURATION_MS, SPLASH_REDUCED_MS } from "@/components/splash-screen";
-import { ApolloLogo } from "@/components/logo";
 import { asset } from "@/lib/asset";
 import { cn } from "@/lib/cn";
 
@@ -79,7 +78,6 @@ function LandingScene() {
       </nav>
 
       <section className="wl-center">
-        <ApolloLogo className="wl-apollo" />
         <p className="wl-hairline" aria-label="ODDVantage, Sports intelligence">
           <span className="wl-name">ODDVANTAGE</span>
           <span className="wl-rule" aria-hidden="true" />
@@ -96,7 +94,7 @@ function LandingScene() {
         <p className="wl-foot-left">
           Research-driven prediction across 65,000+ matches
           <br />
-          and 18 leagues — an ApolloT3ch Inc. company.
+          and 18 leagues — built by ApolloT3ch.
         </p>
         <p className="wl-foot-right">
           © 2026 OddVantage
